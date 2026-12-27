@@ -1,6 +1,23 @@
-# Lume das Marés 1.4
+# Lume das Marés 1.6
 
 Importe project.godot no Godot 4.8 estável. O arquivo jogar.bat desta pasta procura o editor em GODOT_EXE, na pasta do projeto ou no PATH. O ZIP de Windows inclui o motor. O Guia.txt explica o início da campanha, os controles e a mudança de salvamento.
+
+## Colossos da maré
+
+O controle usa a última direção do analógico esquerdo em oito sentidos. A marca verde aponta a casa vizinha para construir, colher, pescar e atacar. Flechas e magias seguem nessa direção. No modo misto o mouse continua livre para J1.
+
+Os seis colossos ocupam os índices 73 a 78. As doze poses por criatura estão em arte/gigantes.png, com peças articuladas da serpente na última faixa. O gerador opcional tools/gigantes.cpp emite pixels RGBA de 1920 × 896. A arte pronta acompanha o projeto.
+
+## Bestiário e ecos
+
+As 79 fichas estão em [Bestiario.txt](Bestiario.txt) e no guia dentro da partida. Abra com H ou R3, avance com Q/R ou LB/RB e escolha uma criatura pelas setas. O pergaminho de pedidos oferece desafios extras depois que o guardião regional cai.
+
+- Fauna.gd contém os nomes, comportamentos e grupos regionais. Os índices de 0 a 50 representam a fauna local, de 51 a 59 os guardiões e de 60 a 78 os ecos opcionais.
+- World.gd controla os ataques, saltos, mergulhos, zonas persistentes, feixes, projéteis e invocações. O campo sid preserva a espécie. Criaturas de partidas antigas usam a família e a região como referência. O registro de ruínas reserva chaves negativas para os ecos vencidos.
+- View.gd desenha avisos de ataque, luz, silhuetas, ícones e páginas do guia. O atlas arte/fauna.png contém quatro poses por criatura. O gerador de pixel art em tools/fauna.cpp é opcional.
+- Os testes simulam cada espécie, as duas fases da campanha, a convocação compartilhada e a separação entre selos e ecos. Faça backup antes de voltar a uma versão antiga.
+
+Para o estudo dos estilos de ataque foram consultados os índices [Bosses](https://corekeeper.atma.gg/en/Bosses) e [Enemies](https://corekeeper.atma.gg/en/Enemies) e as fichas vinculadas da Core Keeper Wiki. As criaturas do Lume têm nomes e arte próprios. Os ataques interpretam ideias de combate e têm regras e valores específicos do jogo.
 
 ## Código
 
@@ -40,4 +57,4 @@ godot --headless --export-pack Windows ../Lume.pck
 
 Os testes usam eventos simulados e nomes temporários com prefixo CheckLume12_. Cobrem migração, persistência de personagens em dois mundos, alternância solo e dupla, botões, estações e menus. Inclui kits iniciais, combate, mapas, luzes, geração por semente, coop local, fabricação, automação, descoberta, gravação e recuperação. Os encontros acelerados reposicionam a dupla, atribuem armas e usam invulnerabilidade para verificar as transições. Não medem dificuldade em tempo real. A opção adicional --frames registra comandos de desenho em JSON.
 
-Para recompilar o executável, instale os modelos de exportação do Godot 4.8. Escolha Windows Desktop x86_64 e mantenha o pacote PCK junto ao executável de mesmo nome. A 1.4 abre diretamente os mundos e personagens das versões 1.2 e 1.3. O nome do aplicativo e o formato dos arquivos de salvamento foram mantidos.
+Para recompilar o executável, instale os modelos de exportação do Godot 4.8. Escolha Windows Desktop x86_64 e mantenha o pacote PCK junto ao executável de mesmo nome. A 1.6 abre diretamente os mundos e personagens das versões 1.2 a 1.5. O nome do aplicativo e o formato dos arquivos de salvamento foram mantidos.

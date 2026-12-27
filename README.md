@@ -1,13 +1,15 @@
-![Lume das Marés • Guia de campo • Versão 1.4](guia/capa.png)
+![Lume das Marés • Guia de campo • Versão 1.6](guia/capa.png)
 
-<h1 align="center">Lume das Marés</h1>
+<h1 align="center">Lume das Marés · 1.6</h1>
 
 <p align="center"><strong>RPG de exploração e sobrevivência em pixel art</strong><br>1 ou 2 jogadores no mesmo PC · Windows x64 · Português brasileiro · Godot 4.8</p>
 
 <p align="center">
-<a href="https://github.com/marmitero/projeto-lume/archive/refs/heads/windows-1.4.zip"><strong>⬇ Baixar o jogo para Windows</strong></a>　　
-<a href="https://github.com/marmitero/projeto-lume/archive/refs/heads/godot-1.4.zip"><strong>⬇ Baixar o projeto Godot</strong></a>
+<a href="https://github.com/marmitero/projeto-lume/archive/refs/heads/windows-1.6.zip"><strong>⬇ Baixar o jogo para Windows</strong></a>　　
+<a href="https://github.com/marmitero/projeto-lume/archive/refs/heads/godot-1.6.zip"><strong>⬇ Baixar o projeto Godot</strong></a>
 </p>
+
+<p align="center"><a href="#colossos">Seis novos colossos</a>　·　<a href="#ecos">Como convocar ecos</a>　·　<a href="#bestiario">79 criaturas</a>　·　<a href="#comandos">Controle com um analógico</a></p>
 
 > “A luz apagou e os barcos perderam a costa.”<br>
 > — Pergaminho da Praia do Farol
@@ -16,12 +18,24 @@ A primeira árvore da praia dá madeira suficiente para uma bancada. A partir da
 
 ![A praia, o farol e a primeira enseada](guia/telas/praia.png)
 
+<a id="novidades"></a>
+
+## Novidades da expedição
+
+| Versão | O que mudou | Prévia |
+|---|---|---|
+| **1.6 · Colossos da Maré** | Seis duelos opcionais chegaram às arenas. Mire com o analógico esquerdo e use a casa destacada à sua frente. | [Ver os seis colossos em combate](guia/combate/Lume-1.6-Colossos.mp4) |
+| **1.5 · Bestiário e Ecos** | As nove regiões ganharam 51 inimigos com comportamentos próprios. Os nove guardiões receberam novos ataques e os pergaminhos passaram a oferecer 13 duelos extras. | [Ver os combates da 1.5](guia/combate/Lume-1.5-Combate.mp4) |
+
+As duas etapas estão incluídas na 1.6. Quem já conquistou selos pode voltar aos pergaminhos dessas regiões com o mesmo personagem.
+
 <a id="indice"></a>
 
 ## Guia de campo
 
 | Primeira partida | Mundo e criaturas | Oficina e sobrevivência |
 |---|---|---|
+| [Novidades da expedição](#novidades) | [19 ecos opcionais](#ecos) | [Seis colossos](#colossos) |
 | [Instalação e coop local](#jogar) | [Atlas das nove regiões](#atlas) | [Armas e ferramentas](#arsenal) |
 | [Primeiro abrigo](#inicio) | [Bestiário ilustrado](#bestiario) | [Equipamentos e aliados](#equipar) |
 | [Onze origens](#origens) | [Guardiões e estratégias](#guardioes) | [Materiais e estações](#oficina) |
@@ -33,7 +47,7 @@ A primeira árvore da praia dá madeira suficiente para uma bancada. A partir da
 
 ## Jogar em casa
 
-1. [Baixe a edição Windows x64](https://github.com/marmitero/projeto-lume/archive/refs/heads/windows-1.4.zip) e extraia a pasta inteira. Abra **jogar.bat**. Na primeira vez, o atalho descompacta o motor automaticamente. Mantenha a pasta `motor` junto do arquivo `Lume.pck`.
+1. [Baixe a edição Windows x64](https://github.com/marmitero/projeto-lume/archive/refs/heads/windows-1.6.zip) e extraia a pasta inteira. Abra **jogar.bat**. Na primeira vez, o atalho descompacta o motor automaticamente. Mantenha a pasta `motor` junto do arquivo `Lume.pck`.
 2. Selecione **Jogar** e o modo de entrada. Crie um mundo ou escolha um existente. O nome, a dificuldade e a semente pertencem ao mundo.
 3. Escolha ou crie um personagem. Na dupla, confirme primeiro J1 e depois J2. Cada pessoa usa um perfil diferente.
 
@@ -206,128 +220,203 @@ A madeira e as sementes podem ser usadas em qualquer região. A silhueta e a cor
 
 ## Bestiário de campo
 
-Há **três famílias com nove variações regionais**. Os nomes abaixo descrevem os comportamentos para consulta. O jogo identifica as criaturas comuns pelo desenho e pelo ataque. Da esquerda para a direita em cada faixa aparecem o **investidor**, o **voador** e a **lesma**.
+**51 inimigos · 9 guardiões · 19 ecos opcionais**. Os [seis colossos](#colossos) fazem parte dos 19 ecos. Na partida, use **H ou R3** para abrir o guia, **Q/R ou LB/RB** para trocar de região e **↑/↓** para escolher uma criatura. Há também uma [versão em texto](jogo/Bestiario.txt).
 
-- **Investidor** persegue você e avança na direção marcada. Saia de lado quando a faixa aparecer.
-- **Voador** circula o alvo e dispara de longe. A partir da Selva os tiros fazem curvas. No Jardim e além, as rajadas saem em sequência.
-- **Lesma** se aproxima e marca o chão. Evite o contato, que reduz sua velocidade por 2,4 segundos. Espere a última marca explodir antes de voltar.
+Abra uma região para ver quem vive ali. Observe a direção dos disparos, as marcas de queda e a posição dos escudos antes de se aproximar.
 
-Valores para uma partida solo no modo Normal. As três famílias de cada linha têm a mesma vida. O golpe final rende três moedas, uma fruta e quatro pontos de experiência em Vigor.
+<details>
+<summary><strong>01 · Praia do Farol</strong>　5 inimigos</summary>
 
-| Investidor · Voador · Lesma | Região | Vida | Investidor | Tiros do voador | Áreas da lesma |
-|---|---|---|---|---|---|
-| <img src="guia/regioes/fauna0.png" width="180" alt="Três inimigos de Praia do Farol"> | Praia do Farol | 32 | Investida direta | 1 | 1 |
-| <img src="guia/regioes/fauna1.png" width="180" alt="Três inimigos de Poços de Argila"> | Poços de Argila | 45 | Deixa uma zona de perigo na origem | 2 | 1 |
-| <img src="guia/regioes/fauna2.png" width="180" alt="Três inimigos de Muralhas de Sal"> | Muralhas de Sal | 58 | Abre dois disparos em leque | 3 | 1 |
-| <img src="guia/regioes/fauna3.png" width="180" alt="Três inimigos de Selva das Lanternas"> | Selva das Lanternas | 71 | Marca a posição do alvo | 1 | 2 |
-| <img src="guia/regioes/fauna4.png" width="180" alt="Três inimigos de Lago de Vidro"> | Lago de Vidro | 84 | Dispara três tiros para trás | 2 | 2 |
-| <img src="guia/regioes/fauna5.png" width="180" alt="Três inimigos de Dunas do Sol"> | Dunas do Sol | 97 | Solta quatro tiros em sequência | 3 | 2 |
-| <img src="guia/regioes/fauna6.png" width="180" alt="Três inimigos de Jardim de Ametista"> | Jardim de Ametista | 110 | Gira três projéteis em espiral | 1 | 3 |
-| <img src="guia/regioes/fauna7.png" width="180" alt="Três inimigos de Caldeira Rubra"> | Caldeira Rubra | 123 | Produz três explosões ao longo do avanço | 2 | 3 |
-| <img src="guia/regioes/fauna8.png" width="180" alt="Três inimigos de Abismo Violeta"> | Abismo Violeta | 136 | Combina cinco disparos curvos com uma área marcada | 3 | 3 |
+| Criatura | Nome | Sinal de ataque e estratégia |
+|---|---|---|
+| <img src="guia/bestiario/0.gif" width="72" alt="Chapéu de Sal"> | **Chapéu de Sal** | Embala e investe em linha curta. |
+| <img src="guia/bestiario/1.gif" width="72" alt="Baluarte de Ostra"> | **Baluarte de Ostra** | Carapaça frontal enquanto prepara o tranco. |
+| <img src="guia/bestiario/2.gif" width="72" alt="Pingo de Mel"> | **Pingo de Mel** | Dorme até sofrer dano. Salta na posição marcada. |
+| <img src="guia/bestiario/3.gif" width="72" alt="Sapo de Brasa"> | **Sapo de Brasa** | Saltarilho agressivo. Deixa uma brasa na queda. |
+| <img src="guia/bestiario/17.gif" width="72" alt="Pérola Fugitiva"> | **Pérola Fugitiva** | Salta duas vezes e espirra gotas. |
+
+</details>
+
+<details>
+<summary><strong>02 · Poços de Argila</strong>　9 inimigos</summary>
+
+| Criatura | Nome | Sinal de ataque e estratégia |
+|---|---|---|
+| <img src="guia/bestiario/4.gif" width="72" alt="Arpoeiro de Barro"> | **Arpoeiro de Barro** | Recua e lança dois arpões espaçados. |
+| <img src="guia/bestiario/5.gif" width="72" alt="Guarda da Várzea"> | **Guarda da Várzea** | Estoca em linha e se expõe por um instante. |
+| <img src="guia/bestiario/6.gif" width="72" alt="Tatu de Turfa"> | **Tatu de Turfa** | Escava e emerge no círculo de lama. |
+| <img src="guia/bestiario/7.gif" width="72" alt="Traça de Pavio"> | **Traça de Pavio** | Acelera em direção a quem carrega luz. |
+| <img src="guia/bestiario/8.gif" width="72" alt="Quebra-casco"> | **Quebra-casco** | Investe e detona o solo ao arrancar. |
+| <img src="guia/bestiario/9.gif" width="72" alt="Zangão de Cera"> | **Zangão de Cera** | Persegue com investidas alternadas. |
+| <img src="guia/bestiario/10.gif" width="72" alt="Mandíbula Real"> | **Mandíbula Real** | Avança atrás de uma onda de impactos. |
+| <img src="guia/bestiario/11.gif" width="72" alt="Barril de Bile"> | **Barril de Bile** | Explode após a corrida e deixa ácido. |
+| <img src="guia/bestiario/12.gif" width="72" alt="Berço de Breu"> | **Berço de Breu** | Rompa a cápsula antes que as crias saiam. |
+
+</details>
+
+<details>
+<summary><strong>03 · Muralhas de Sal</strong>　5 inimigos</summary>
+
+| Criatura | Nome | Sinal de ataque e estratégia |
+|---|---|---|
+| <img src="guia/bestiario/13.gif" width="72" alt="Prospector de Sal"> | **Prospector de Sal** | Acelera e golpeia com a picareta. |
+| <img src="guia/bestiario/14.gif" width="72" alt="Fagulha Velada"> | **Fagulha Velada** | Lança fogo que incendeia o chão. |
+| <img src="guia/bestiario/15.gif" width="72" alt="Marreteiro"> | **Marreteiro** | Abre uma fissura com o martelo. |
+| <img src="guia/bestiario/16.gif" width="72" alt="Faísca de Latão"> | **Faísca de Latão** | Salta uma descarga entre três marcas. |
+| <img src="guia/bestiario/43.gif" width="72" alt="Broca de Bronze"> | **Broca de Bronze** | Ergue um escudo frontal e alterna tiros com avanço. |
+
+</details>
+
+<details>
+<summary><strong>04 · Selva das Lanternas</strong>　7 inimigos</summary>
+
+| Criatura | Nome | Sinal de ataque e estratégia |
+|---|---|---|
+| <img src="guia/bestiario/18.gif" width="72" alt="Olho de Samambaia"> | **Olho de Samambaia** | Oculta-se em um arbusto e dispara uma flecha longa. |
+| <img src="guia/bestiario/19.gif" width="72" alt="Foice Verde"> | **Foice Verde** | Circula e corta pelos flancos. |
+| <img src="guia/bestiario/20.gif" width="72" alt="Dente-de-cipó"> | **Dente-de-cipó** | Enraíza-se e prende os pés por um instante. |
+| <img src="guia/bestiario/21.gif" width="72" alt="Jarra de Néctar"> | **Jarra de Néctar** | Salta e deixa veneno no ponto de queda. |
+| <img src="guia/bestiario/22.gif" width="72" alt="Cigarra de Jade"> | **Cigarra de Jade** | Dispara duas asas de espinhos curvas. |
+| <img src="guia/bestiario/23.gif" width="72" alt="Andarilho Oco"> | **Andarilho Oco** | Caminha devagar e dá um bote curto. |
+| <img src="guia/bestiario/24.gif" width="72" alt="Caule de Mofo"> | **Caule de Mofo** | Dispara esporos que retardam. |
+
+</details>
+
+<details>
+<summary><strong>05 · Lago de Vidro</strong>　5 inimigos</summary>
+
+| Criatura | Nome | Sinal de ataque e estratégia |
+|---|---|---|
+| <img src="guia/bestiario/25.gif" width="72" alt="Siri de Cristal"> | **Siri de Cristal** | Cria bolhas que param no caminho. |
+| <img src="guia/bestiario/26.gif" width="72" alt="Anêmona de Aço"> | **Anêmona de Aço** | Lança uma medusa seguida por um jato. |
+| <img src="guia/bestiario/27.gif" width="72" alt="Gota de Orvalho"> | **Gota de Orvalho** | Salta e cria uma poça que desacelera. |
+| <img src="guia/bestiario/28.gif" width="72" alt="Oráculo Azul"> | **Oráculo Azul** | Cura aliados feridos ou lança um disparo. |
+| <img src="guia/bestiario/29.gif" width="72" alt="Sentinela de Vidro"> | **Sentinela de Vidro** | Acorda de perto e alinha um raio. |
+
+</details>
+
+<details>
+<summary><strong>06 · Dunas do Sol</strong>　6 inimigos</summary>
+
+| Criatura | Nome | Sinal de ataque e estratégia |
+|---|---|---|
+| <img src="guia/bestiario/30.gif" width="72" alt="Besouro de Pólvora"> | **Besouro de Pólvora** | Dá dois rasantes e explode ao morrer. |
+| <img src="guia/bestiario/31.gif" width="72" alt="Véu de Areia"> | **Véu de Areia** | Combina três adagas e uma sequência de cortes. |
+| <img src="guia/bestiario/32.gif" width="72" alt="Guardião do Cântaro"> | **Guardião do Cântaro** | Abre faixas de areia em cruz. |
+| <img src="guia/bestiario/41.gif" width="72" alt="Ninfa da Duna"> | **Ninfa da Duna** | Salta de uma toca e dá uma estocada. |
+| <img src="guia/bestiario/42.gif" width="72" alt="Escaravelho Solar"> | **Escaravelho Solar** | Traça uma curva de projéteis dourados. |
+| <img src="guia/bestiario/44.gif" width="72" alt="Vigia de Óleo"> | **Vigia de Óleo** | Lança três bombas e ateia fogo à área. |
+
+</details>
+
+<details>
+<summary><strong>07 · Jardim de Ametista</strong>　5 inimigos</summary>
+
+| Criatura | Nome | Sinal de ataque e estratégia |
+|---|---|---|
+| <img src="guia/bestiario/35.gif" width="72" alt="Gema Faminta"> | **Gema Faminta** | Parece um veio até atacar de perto. |
+| <img src="guia/bestiario/36.gif" width="72" alt="Astrolábio"> | **Astrolábio** | Varre o chão com dois feixes em ângulo. |
+| <img src="guia/bestiario/37.gif" width="72" alt="Centelha Serrilhada"> | **Centelha Serrilhada** | Ataca em zigue-zague com uma cauda de impactos. |
+| <img src="guia/bestiario/38.gif" width="72" alt="Caramujo de Quartzo"> | **Caramujo de Quartzo** | Fecha a concha e devolve uma salva de cristais. |
+| <img src="guia/bestiario/45.gif" width="72" alt="Varredor de Opala"> | **Varredor de Opala** | Alterna uma rajada giratória e um laser. |
+
+</details>
+
+<details>
+<summary><strong>08 · Caldeira Rubra</strong>　4 inimigos</summary>
+
+| Criatura | Nome | Sinal de ataque e estratégia |
+|---|---|---|
+| <img src="guia/bestiario/33.gif" width="72" alt="Calango de Magma"> | **Calango de Magma** | Salta e espalha cinzas ardentes. |
+| <img src="guia/bestiario/34.gif" width="72" alt="Borboleta de Fornalha"> | **Borboleta de Fornalha** | Lança fogo alternando as asas. |
+| <img src="guia/bestiario/39.gif" width="72" alt="Verme de Enxofre"> | **Verme de Enxofre** | Emerge sob o alvo e exala fumaça cáustica. |
+| <img src="guia/bestiario/40.gif" width="72" alt="Colônia Rubra"> | **Colônia Rubra** | Divide-se em duas crias ao morrer. |
+
+</details>
+
+<details>
+<summary><strong>09 · Abismo Violeta</strong>　5 inimigos</summary>
+
+| Criatura | Nome | Sinal de ataque e estratégia |
+|---|---|---|
+| <img src="guia/bestiario/46.gif" width="72" alt="Favo da Noite"> | **Favo da Noite** | Incuba larvas sob uma cortina de disparos. |
+| <img src="guia/bestiario/47.gif" width="72" alt="Larva de Eclipse"> | **Larva de Eclipse** | Atravessa o alvo, deixando rastros lentos. |
+| <img src="guia/bestiario/48.gif" width="72" alt="Saltador de Fenda"> | **Saltador de Fenda** | Troca de posição e ataca de lado. |
+| <img src="guia/bestiario/49.gif" width="72" alt="Tecelã do Vazio"> | **Tecelã do Vazio** | Cria dois projéteis que corrigem a rota. |
+| <img src="guia/bestiario/50.gif" width="72" alt="Carrasco Estelar"> | **Carrasco Estelar** | Fecha as laterais e golpeia o centro. |
+
+</details>
+
+[↑ Índice](#indice)　·　[Guardiões](#guardioes)　·　[Ecos](#ecos)
 
 <a id="guardioes"></a>
 
 ## Os nove guardiões
 
-Mesmo quando duas arenas estão acessíveis, os selos seguem a ordem abaixo. Abaixo de metade da vida, o intervalo entre ataques cai 27%. A faixa com setas anuncia uma investida. Os círculos no chão indicam onde o próximo impacto vai cair.
+Os selos seguem a ordem da tabela. A faixa com setas avisa que vem uma investida. Os círculos indicam onde haverá impacto. Abaixo da metade da vida, o intervalo entre ataques diminui.
 
-**Vitória da dupla** · Cada aventureiro recupera a vida e recebe 20 moedas, seis minérios locais e dois ensopados. Quem dá o golpe final também recebe a recompensa comum. A rede ganha o portal da região.
+Cada vitória conecta o portal da região e libera os ecos locais. Em dupla, os dois recuperam a vida e recebem 20 moedas, seis minérios locais e dois ensopados. O golpe final também dá a recompensa comum.
 
-| Guardião | Arena | Vida solo | Padrão de ataque |
-|---|---|---|---|
-| <img src="guia/icones/boss00.png" width="108" alt="Pinça de Coral"> | **1 · Pinça de Coral**<br>Praia do Farol | 240 | Alterna dois leques curvos com uma arrancada. Cada leque passa de três para quatro tiros. |
-| <img src="guia/icones/boss10.png" width="108" alt="Mariposa de Cera"> | **2 · Mariposa de Cera**<br>Poços de Argila | 375 | Duas espirais giram em sentidos opostos. Cada uma cresce de quatro para seis disparos. |
-| <img src="guia/icones/boss20.png" width="108" alt="Sentinela de Sal"> | **3 · Sentinela de Sal**<br>Muralhas de Sal | 510 | Seis impactos percorrem uma linha. Na segunda fase, três projéteis cobrem a frente. |
-| <img src="guia/icones/boss30.png" width="108" alt="Casco de Hera"> | **4 · Casco de Hera**<br>Selva das Lanternas | 645 | Quatro brotos cercam o alvo, depois seis. Alterna a explosão central com a chamada de uma lesma. |
-| <img src="guia/icones/boss40.png" width="108" alt="Manta da Névoa"> | **5 · Manta da Névoa**<br>Lago de Vidro | 780 | Abre sete tiros que desaceleram e voltam. Com pouca vida, dispara nove e marca uma área extra. |
-| <img src="guia/icones/boss50.png" width="108" alt="Rei das Dunas"> | **6 · Rei das Dunas**<br>Dunas do Sol | 915 | Duas cruzes de areia em tempos diferentes antecedem uma investida a cada terceiro ataque. |
-| <img src="guia/icones/boss60.png" width="108" alt="Tenaz de Opala"> | **7 · Tenaz de Opala**<br>Jardim de Ametista | 1050 | Três braços de seis tiros giram em sequência. A rotação alterna o sentido e os disparos aceleram na segunda fase. |
-| <img src="guia/icones/boss70.png" width="108" alt="Asa de Cinzas"> | **8 · Asa de Cinzas**<br>Caldeira Rubra | 1185 | A cinza marca quatro pontos perto de cada viajante ao alcance, depois seis. Três tiros acompanham a erupção. |
-| <img src="guia/icones/boss80.png" width="108" alt="Devorador de Luz"> | **9 · Devorador de Luz**<br>Abismo Violeta | 1320 | Dois anéis se fecham sobre o centro. Depois vêm leques gêmeos e uma investida com 14 tiros radiais. Na fase final, cada padrão ganha três tiros rápidos. |
+| Guardião | Arena | Vida solo no Normal | Como enfrentar |
+|---|---|---:|---|
+| <img src="guia/bestiario/51.gif" width="96" alt="Pinça de Coral"> | **Pinça de Coral**<br>Praia do Farol | 240 | Salta, bate as pinças e investe. Desvie para o lado. |
+| <img src="guia/bestiario/52.gif" width="96" alt="Mariposa de Cera"> | **Mariposa de Cera**<br>Poços de Argila | 375 | Orbita a arena, solta espirais e deixa cera no rasante. |
+| <img src="guia/bestiario/53.gif" width="96" alt="Sentinela de Sal"> | **Sentinela de Sal**<br>Muralhas de Sal | 510 | Teleporta e conjura fissuras. Abaixo de meia vida passa a golpear de perto. |
+| <img src="guia/bestiario/54.gif" width="96" alt="Casco de Hera"> | **Casco de Hera**<br>Selva das Lanternas | 645 | Cruza a arena com raios e planta bulbos de cura. Destrua os bulbos. |
+| <img src="guia/bestiario/55.gif" width="96" alt="Manta da Névoa"> | **Manta da Névoa**<br>Lago de Vidro | 780 | Mergulha entre vórtices, invoca anêmonas e inverte seus disparos. |
+| <img src="guia/bestiario/56.gif" width="96" alt="Rei das Dunas"> | **Rei das Dunas**<br>Dunas do Sol | 915 | Alterna escavação, orbes guiados, besouros e cruzes de areia. |
+| <img src="guia/bestiario/57.gif" width="96" alt="Tenaz de Opala"> | **Tenaz de Opala**<br>Jardim de Ametista | 1050 | Protege-se, abre uma espiral prismática e mira um feixe entre as garras. |
+| <img src="guia/bestiario/58.gif" width="96" alt="Asa de Cinzas"> | **Asa de Cinzas**<br>Caldeira Rubra | 1185 | Persegue os dois jogadores com chuva de fogo e mergulha entre raios. |
+| <img src="guia/bestiario/59.gif" width="96" alt="Devorador de Luz"> | **Devorador de Luz**<br>Abismo Violeta | 1320 | Três olhos protegem sua vida. Quebre-os e escape dos anéis e leques. |
 
-<details>
-<summary><strong>01　Pinça de Coral · Ver ataque e estratégia</strong></summary>
+[↑ Índice](#indice)　·　[Prévia da 1.5](guia/combate/Lume-1.5-Combate.mp4)
 
-Deixe o primeiro leque se abrir. Quando a faixa apontar para você, esquive de lado e ataque no fim do avanço.
+<a id="ecos"></a>
 
-![Encontro com Pinça de Coral](guia/guardioes/0.png)
+## Ecos opcionais
 
-</details>
+1. Derrote o guardião da região. Se já tiver o selo, vá direto ao pergaminho de pedidos perto do portal. Na Praia, procure ao norte do farol.
+2. Interaja com **E ou A**. Alterne entre o pedido e os ecos usando **Q/R ou LB/RB**. Confira o retrato e a dica de combate antes de confirmar.
+3. Confirme com **E ou A** para entrar na arena. Em dupla, cada pessoa pode escolher o mesmo eco para entrar na mesma luta. Também dá para chegar a pé.
 
-<details>
-<summary><strong>02　Mariposa de Cera · Ver ataque e estratégia</strong></summary>
+A primeira vitória sobre cada eco concede **24 moedas e duas barras da região por jogador**. Repetições rendem cinco moedas e uma barra. O mundo registra as vitórias à parte dos nove selos. Você pode continuar enfrentando ecos após o final da campanha.
 
-Circule com espaço para trocar de direção. Os tiros de cera causam lentidão.
+### Os treze ecos da 1.5
 
-![Encontro com Mariposa de Cera](guia/guardioes/1.png)
+| Eco | Onde convocar | O que observar |
+|---|---|---|
+| <img src="guia/bestiario/60.gif" width="96" alt="Sino de Espuma"> | **Sino de Espuma**<br>Praia do Farol | Quica sobre o alvo e solta pérolas vivas ao pousar. |
+| <img src="guia/bestiario/61.gif" width="96" alt="Caldeira de Cera"> | **Caldeira de Cera**<br>Poços de Argila | Cospe ácido e incuba duas cápsulas. Elimine-as antes da eclosão. |
+| <img src="guia/bestiario/62.gif" width="96" alt="Locomotiva de Sal"> | **Locomotiva de Sal**<br>Muralhas de Sal | Mísseis incendiários, artilharia cruzada e uma arrancada blindada. |
+| <img src="guia/bestiario/63.gif" width="96" alt="Rainha das Urzes"> | **Rainha das Urzes**<br>Selva das Lanternas | Alterna salto venenoso e chuva de espinhos. |
+| <img src="guia/bestiario/64.gif" width="96" alt="Náutilo Lunar"> | **Náutilo Lunar**<br>Lago de Vidro | Fecha a rota com bolhas suspensas e salta por cima delas. |
+| <img src="guia/bestiario/65.gif" width="96" alt="Orquídea de Osso"> | **Orquídea de Osso**<br>Dunas do Sol | Bate as garras, chama ninfas e fecha a arena deixando um corredor livre. |
+| <img src="guia/bestiario/66.gif" width="96" alt="Coroa Boreal"> | **Coroa Boreal**<br>Jardim de Ametista | Miragens de gelo cruzam o feixe principal. Desvie do mergulho gelado. |
+| <img src="guia/bestiario/67.gif" width="96" alt="Fole Vulcânico"> | **Fole Vulcânico**<br>Caldeira Rubra | Salta e lança brasas. Destrua as brasas vivas antes que o curem. |
+| <img src="guia/bestiario/68.gif" width="96" alt="Leviatã do Ocaso"> | **Leviatã do Ocaso**<br>Abismo Violeta | Ecos de feixes se fecham sobre o alvo entre mergulhos e orbes. |
+| <img src="guia/bestiario/69.gif" width="96" alt="Arraia da Tempestade"> | **Arraia da Tempestade**<br>Selva das Lanternas | Raios em grade com corredores, seguidos de um anel de descargas. |
+| <img src="guia/bestiario/70.gif" width="96" alt="Espinha de Marfim"> | **Espinha de Marfim**<br>Lago de Vidro | Investidas longas, estilhaços radiais e crias quando ferida. |
+| <img src="guia/bestiario/71.gif" width="96" alt="Muralha de Piche"> | **Muralha de Piche**<br>Caldeira Rubra | Destrua os dois lacres antes de atacar o centro. Evite a parede de impactos. |
+| <img src="guia/bestiario/72.gif" width="96" alt="Viúva de Porcelana"> | **Viúva de Porcelana**<br>Abismo Violeta | Choca favos e cobre a arena com ácido e espectros. |
 
-</details>
+<a id="colossos"></a>
 
-<details>
-<summary><strong>03　Sentinela de Sal · Ver ataque e estratégia</strong></summary>
+## Colossos da Maré · 1.6
 
-Atravesse a linha de lado quando a primeira marca surgir. Recuar em linha reta mantém você na sequência.
+[![Os seis colossos e suas regiões](guia/combate/colossos.png)](guia/combate/Lume-1.6-Colossos.mp4)
 
-![Encontro com Sentinela de Sal](guia/guardioes/2.png)
+**[Ver os seis combates em vídeo](guia/combate/Lume-1.6-Colossos.mp4)**　·　[Como convocar](#ecos)
 
-</details>
+| Colosso | Região | Estratégia |
+|---|---|---|
+| <img src="guia/bestiario/73.gif" width="160" alt="Alísea do Trovão"> | **Alísea do Trovão**<br>Selva das Lanternas | As faixas elétricas alternam entre horizontal e vertical. Procure a passagem livre e destrua as flores que recuperam a vida da ave. |
+| <img src="guia/bestiario/74.gif" width="160" alt="Serpente dos Recifes"> | **Serpente dos Recifes**<br>Lago de Vidro | O corpo tem nove segmentos. Acerte a pérola dourada para causar dano dobrado. Ela também dispara projéteis em círculo. Desvie da linha do mergulho. |
+| <img src="guia/bestiario/75.gif" width="160" alt="Nivária da Geada"> | **Nivária da Geada**<br>Jardim de Ametista | O gelo reduz a velocidade antes do feixe. Atravesse as poças antes que o raio se acenda. Na volta do mergulho, procure uma brecha no anel de estacas. |
+| <img src="guia/bestiario/76.gif" width="160" alt="Regente do Astrolábio"> | **Regente do Astrolábio**<br>Muralhas de Sal | Destrua os dois lacres que orbitam a armadura para expor o Regente. Quando os raios convergirem, saia do centro antes da explosão. |
+| <img src="guia/bestiario/77.gif" width="160" alt="Umbra das Duas Luas"> | **Umbra das Duas Luas**<br>Abismo Violeta | O poço puxa os jogadores para o cruzamento dos feixes. Corra para fora da espiral e acompanhe os disparos das duas luas. |
+| <img src="guia/bestiario/78.gif" width="160" alt="Draco da Fornalha"> | **Draco da Fornalha**<br>Caldeira Rubra | O sopro abre dois rastros de fogo em V. Saia pela lateral e guarde a esquiva para a investida. As brasas continuam perigosas após a passagem do dragão. |
 
-<details>
-<summary><strong>04　Casco de Hera · Ver ataque e estratégia</strong></summary>
-
-Saia pelo intervalo entre os brotos e elimine a lesma antes que ela cubra a rota de fuga.
-
-![Encontro com Casco de Hera](guia/guardioes/3.png)
-
-</details>
-
-<details>
-<summary><strong>05　Manta da Névoa · Ver ataque e estratégia</strong></summary>
-
-Atravesse a abertura de viés. Deixe espaço para a volta dos projéteis, que também podem causar lentidão.
-
-![Encontro com Manta da Névoa](guia/guardioes/4.png)
-
-</details>
-
-<details>
-<summary><strong>06　Rei das Dunas · Ver ataque e estratégia</strong></summary>
-
-Procure as diagonais entre as fileiras. Reserve a esquiva para a arrancada.
-
-![Encontro com Rei das Dunas](guia/guardioes/5.png)
-
-</details>
-
-<details>
-<summary><strong>07　Tenaz de Opala · Ver ataque e estratégia</strong></summary>
-
-Siga o vão entre dois braços e observe o sentido da próxima rajada antes de avançar.
-
-![Encontro com Tenaz de Opala](guia/guardioes/6.png)
-
-</details>
-
-<details>
-<summary><strong>08　Asa de Cinzas · Ver ataque e estratégia</strong></summary>
-
-Em dupla, separem as rotas para que a chuva de um jogador não feche a passagem do outro.
-
-![Encontro com Asa de Cinzas](guia/guardioes/7.png)
-
-</details>
-
-<details>
-<summary><strong>09　Devorador de Luz · Ver ataque e estratégia</strong></summary>
-
-Saia do centro depois do primeiro anel, passe entre os leques e guarde espaço lateral para o avanço. Leve os nove selos ao farol.
-
-![Encontro com Devorador de Luz](guia/guardioes/8.png)
-
-</details>
-
-[↑ Índice](#indice)
+[↑ Índice](#indice)　·　[Controles](#comandos)
 
 <a id="missoes"></a>
 
@@ -608,10 +697,14 @@ Interaja com a **bancada** e passe para a segunda aba com **R / RB**. Monte uma 
 
 ## Controles rápidos
 
+**Um analógico para andar e mirar.** Incline o esquerdo em uma das oito direções, inclusive nas diagonais. Ao soltar, o personagem continua virado para o mesmo lado. Os quatro cantos verdes marcam a casa vizinha onde você vai minerar, plantar, construir ou interagir. Para pescar, deixe a marca na água e aperte **A**.
+
+Flechas, magias e explosivos seguem a direção indicada e conservam o alcance. Cada controle guarda sua própria direção. Na dupla mista, J1 continua com a mira livre do mouse.
+
 | Ação | Teclado e mouse | Controle |
 |---|---|---|
 | Mover | WASD | Analógico esquerdo |
-| Mirar | Mouse na tela de J1 | Analógico direito |
+| Mirar | Mouse na tela de J1 | Uma casa na direção do analógico esquerdo |
 | Atacar, minerar ou usar | Clique esquerdo | X ou RT |
 | Interagir ou pescar | E ou clique direito | A |
 | Trocar item | Roda ou 1 a 0 | LB e RB |
@@ -624,7 +717,8 @@ Interaja com a **bancada** e passe para a segunda aba com **R / RB**. Monte uma 
 | Talentos | C | L3 |
 | Trocar painel ou aba | Q e R | LB e RB |
 | Mapa | M | View ou Select |
-| Ajuda | H | R3 |
+| Ajuda e bestiário | H | R3 |
+| Alternar região ou eco no respectivo painel | Q e R | LB e RB |
 | Confirmar em menus | Enter ou E | A |
 | Fechar menu pessoal | Esc | B |
 | Pausa e opções | Esc | Start |
@@ -636,10 +730,10 @@ A esquiva concede 0,31 segundo de invulnerabilidade e recarrega em 1,23 segundo.
 
 ## Partidas e projeto
 
-**Salvamento** · O jogo salva a cada 30 segundos de simulação e ao sair normalmente. Para fazer backup, feche o jogo e copie a pasta inteira `%APPDATA%\Godot\app_userdata\Lume das Marés`. A versão 1.4 abre partidas da 1.2 e da 1.3.
+**Salvamento** · O jogo salva a cada 30 segundos de simulação e ao sair normalmente. Para fazer backup, feche o jogo e copie a pasta inteira `%APPDATA%\Godot\app_userdata\Lume das Marés`. A versão 1.6 abre partidas da 1.2 até a 1.5. Extraia cada atualização em uma pasta própria.
 
 - **Personagem** leva aparência, mochila, equipamentos, habilidades e talentos para outros mundos, inclusive itens do Criativo. Para começar do zero, crie outro viajante.
-- **Mundo** guarda semente, descobertas, construções, baús e progresso dos guardiões. Cada visitante tem posição, cama, marca e pedidos próprios nesse mundo.
+- **Mundo** guarda semente, descobertas, construções, baús, selos da campanha e vitórias nos ecos. Cada visitante tem posição, cama, marca e pedidos próprios nesse mundo.
 - **Recuperação** mantém um catálogo anterior e alterna três arquivos de dados por mundo. O [manual](jogo/LEIA-ME.txt) explica a importação de partidas antigas.
 
 | Pasta | Conteúdo |
@@ -650,7 +744,9 @@ A esquiva concede 0,31 segundo de invulnerabilidade e recarrega em 1,23 segundo.
 
 ### Abrir no Godot 4.8
 
-[Baixe o projeto editável](https://github.com/marmitero/projeto-lume/archive/refs/heads/godot-1.4.zip), extraia o ZIP e importe **project.godot** no editor. Se você clonou a branch principal, abra [projeto/project.godot](projeto/project.godot). Use **F5** para jogar. Para exportar, instale os modelos de exportação do Godot 4.8 e escolha uma pasta de saída para o perfil Windows. Mantenha `Lume.exe` e `Lume.pck` juntos.
+[Baixe o projeto editável](https://github.com/marmitero/projeto-lume/archive/refs/heads/godot-1.6.zip), extraia o ZIP e importe **project.godot** no editor. Se você clonou a branch principal, abra [projeto/project.godot](projeto/project.godot). Use **F5** para jogar. Para exportar, instale os modelos de exportação do Godot 4.8 e escolha uma pasta de saída para o perfil Windows. Mantenha `Lume.exe` e `Lume.pck` juntos.
+
+A edição 1.6 passou por 323 verificações automatizadas no projeto e outras 323 no pacote exportado. Os testes usam entradas simuladas e encontros acelerados. A migração de uma partida da 1.5 também foi conferida com dois perfis.
 
 Na pasta que contém `project.godot`, com o comando `godot` disponível no PATH, rode os testes de integração.
 
@@ -659,12 +755,12 @@ godot --headless --import
 godot --headless -- --test
 ```
 
-O [guia técnico](projeto/README.md) detalha a arquitetura, os testes e o sistema de água. Para consultar o balanceamento da versão 1.4, veja [World.gd](projeto/World.gd). A organização dos perfis está em [Expeditions.gd](projeto/Expeditions.gd).
+O [guia técnico](projeto/README.md) detalha a arquitetura, os testes e o sistema de água. Para consultar o balanceamento da versão 1.6, veja [World.gd](projeto/World.gd). A organização dos perfis está em [Expeditions.gd](projeto/Expeditions.gd).
 
 ### Sobre as imagens e os créditos
 
-As figuras usam os sprites e as camadas do jogo. As paisagens são composições ilustrativas. As telas e lutas foram montadas a partir dos comandos de desenho de partidas de teste. O mapa mostra a divisão de regiões de uma semente específica. As cores e os rótulos da carta foram acrescentados para orientar a leitura.
+As figuras usam os sprites e as camadas do jogo. Os retratos animados percorrem as poses dos atlas [da fauna](projeto/arte/fauna.png) e [dos colossos](projeto/arte/gigantes.png). Os vídeos mostram simulações de combate com personagens de teste. As paisagens são composições ilustrativas. As telas e lutas foram montadas a partir dos comandos de desenho de partidas de teste. O mapa mostra a divisão de regiões de uma semente específica. As cores e os rótulos da carta foram acrescentados para orientar a leitura.
 
 Arte e conteúdo de **Lume das Marés** · Música original gerada com Sound · Efeitos sintetizados · Tipografia [DejaVu](projeto/Fonte.txt) · [Godot Engine](projeto/Godot.txt) e [bibliotecas](projeto/Godot-Bibliotecas.txt).
 
-[Voltar ao guia](#indice)　·　[Baixar o jogo](https://github.com/marmitero/projeto-lume/archive/refs/heads/windows-1.4.zip)
+[Voltar ao guia](#indice)　·　[Baixar o jogo](https://github.com/marmitero/projeto-lume/archive/refs/heads/windows-1.6.zip)

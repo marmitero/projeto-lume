@@ -243,6 +243,13 @@ func menu_input(p,key):
 		else:p.menu=1;p.tab=t;p.row=0;p.nt=0;p.station=null
 		return
 	if key in ["back","map","pause","help"]:p.menu=0;return
+	if p.menu==3:
+		if key in ["prev","next","eat","home","left","right"]:
+			p.page=posmod(p.get("page",0)+(-1 if key in ["prev","eat","left"] else 1),10)
+			p.bookidx=0
+		if key in ["up","down"] and p.get("page",0)>0:
+			p.bookidx=posmod(p.bookidx+(1 if key=="down" else -1),roster(p.page-1).size())
+		return
 	if p.menu==1:
 		if p.tab in STATIONS and not station_ok(p):p.menu=0;return
 		if key in ["pageup","pagedown"] and p.tab in [5,7,8]:
@@ -265,7 +272,12 @@ func menu_input(p,key):
 				sound(7)
 			return
 	if p.menu==6:
-		if key=="use":fulfill(p)
+		var opts=Fauna.EXTRA[p.row]
+		if key in ["left","right","prev","next","eat","home"]:
+			p.ch=posmod(p.get("ch",0)+(-1 if key in ["left","prev","eat"] else 1),opts.size()+1)
+		if key=="use":
+			if p.get("ch",0)==0:fulfill(p)
+			else:challenge(p,opts[p.ch-1])
 		return
 	if p.menu==2:
 		if key=="use":p.mark=tile(p.x) if p.mark==null else null
@@ -317,11 +329,12 @@ func command(device,key):
 	if i<0:scene="pause";pause_idx=0;return
 	var p=party[i]
 	if p.menu:menu_input(p,key);return
+	if device>=0 and key in ["hit","use","back"]:pad_front(p,stick(device,0))
 	match key:
 		"pause":scene="pause";pause_idx=0
 		"menu","bag","talents":p.menu=1;p.tab=6 if key=="talents" else 5;p.row=0;p.station=null;p.nt=0
 		"map":p.menu=2;p.offset=Vector2i.ZERO
-		"help":p.menu=3
+		"help":p.menu=3;p.page=0;p.bookidx=0
 		"prev","next":p.slot=posmod(p.slot+(-1 if key=="prev" else 1),10)
 		"use":interact(p)
 		"eat":eat(p)
@@ -339,8 +352,15 @@ func click_menu(p,m):
 	var x=panels[0].size.x*.5-286
 	if m.x<x or m.x>x+572 or m.y<37 or m.y>650:return
 	if m.y<90 and m.x>x+407:menu_input(p,"back");return
+	if p.menu==6 and m.y<164:
+		menu_input(p,"left" if m.x<x+286 else "right");return
 	if p.menu in [2,6]:menu_input(p,"use");return
-	if p.menu==3:return
+	if p.menu==3:
+		if m.y>=583 or p.get("page",0)==0:menu_input(p,"left" if m.x<x+286 else "right")
+		elif m.y>=126 and m.y<566:
+			var j=int((m.y-126)/40)
+			if j<roster(p.page-1).size():p.bookidx=j
+		return
 	if m.y>=96 and m.y<=129 and p.menu==5:
 		var n=2
 		p.tab=clampi(int((m.x-x-21)*n/530),0,n-1);p.row=0
@@ -393,22 +413,31 @@ func stick(dev,n):
 func aim_player(p,dev,v):
 	var a=Vector2.ZERO
 	if dev<0:
+		p.pad=false
 		a=(get_viewport().get_mouse_position()-panels[0].size*.5)/panels[0].zoom()
 		if a.length()>1:p.aim=a.normalized()
 		p.target=tile(p.x+a.limit_length(32))
 		var first=tile(p.x+p.aim*15)
 		if a.length()>19 and p.bar[p.slot] in ["pick",""] and cell(first) in ["stone","ore","tree","wall"]:p.target=first
 	else:
-		a=stick(dev,2)
-		if a!=Vector2.ZERO:p.aim=a.normalized()
-		elif v!=Vector2.ZERO:p.aim=v.normalized()
-		elif p.bar[p.slot] in ["sword","staff","bow","scepter","grenade","bomb"]:
-			var best=158
-			for e in enemies:
-				if open(e.k) and e.x.distance_to(p.x)<best and tile(e.x) in mist.get(p.id,{}):
-					best=e.x.distance_to(p.x);p.aim=p.x.direction_to(e.x)
-		p.target=tile(p.x+p.aim*17)
+		pad_front(p,v)
+
+# A casa é calculada na grade, sem arredondar a posição em pixels do jogador.
+func pad_front(p,v):
+	p.pad=true
+	var dir=p.get("front",Vector2i.DOWN)
+	if v.length()>=.24:
+		var idx=roundi(v.angle()/(PI/4.))
+		if Vector2(dir).normalized().dot(v.normalized())<.905:
+			dir=Vector2i(Vector2.from_angle(idx*PI/4.).round())
+	p.front=dir
+	p.aim=Vector2(dir).normalized()
+	p.face=p.aim
+	p.target=tile(p.x)+dir
+	if p.act and not p.act.released:
+		p.act.aim=p.aim;p.act.q=p.target
 func _process(dt):
+
 	clock+=dt
 	for v in panels:v.refresh()
 	if scene!="play" or test:return
@@ -429,6 +458,7 @@ func play_tick(dt):
 			aim_player(p,dev,v)
 			if not p.guard and p.cd<=0 and ((dev<0 and not mouse_lock and Input.is_mouse_button_pressed(1)) or (dev>=0 and (Input.is_joy_button_pressed(dev,JOY_BUTTON_X) or Input.get_joy_axis(dev,JOY_AXIS_TRIGGER_RIGHT)>.45))):action(p)
 		if alive!=1 or not p.menu:update_player(p,dt,v)
+		if dev>=0 and not p.menu:pad_front(p,v)
 	if alive==1 and party[0].menu:party[0].nt-=dt;return
 	simulate(dt)
 	if victory and not shown:shown=true;scene="end";save_game()
@@ -598,7 +628,7 @@ func tests():
 	last=b.x
 	axis_input(3,JOY_AXIS_LEFT_X,.9);axis_input(7,JOY_AXIS_RIGHT_Y,-.9)
 	play_tick(.04)
-	check(a.x==before and b.x.x>last.x and a.aim.y<-.5,"eixos simultâneos")
+	check(a.x==before and b.x.x>last.x and a.aim==Vector2.DOWN and b.aim==Vector2.RIGHT,"analógico direito não rouba a mira de J1")
 	axis_input(3,JOY_AXIS_LEFT_X,0);axis_input(7,JOY_AXIS_RIGHT_Y,0)
 	devices=[-1,3]
 	var ev=InputEventKey.new();ev.keycode=KEY_A;ev.pressed=true
@@ -694,29 +724,20 @@ func tests():
 	menu_input(a,"next");await frame("mundial")
 	check(a.zoom==2 and b.zoom==0,"zoom independente")
 	a.menu=0
-	var vfx_count=0
-	for k in 9:
-		var kinds=[]
-		for j in 3:
-			var foe=spawn(bosses[k]+Vector2i.RIGHT,k,false,j)
-			foe.aimpoint=foe.x+Vector2(45,0);foe.step=1;shots=[];dangers=[]
-			enemy_attack(foe)
-			var signature=str(foe.rush.length()>0)+"|"+str(shots.size())+"|"+str(dangers.size())
-			if not signature in kinds:kinds.append(signature)
-			enemies.erase(foe)
-			vfx_count+=1
-		check(kinds.size()==3,"três famílias em "+LAND[k])
+	await fauna_tests()
 	for k in 9:
 		var e=spawn(bosses[k],k,true)
 		e.aimpoint=e.x+Vector2(39,0)
 		var phases=0
 		for j in range(1,7):
-			e.step=j;e.rush=Vector2.ZERO;shots=[];dangers=[];e.hp=e.max*(.9 if j<=3 else .35)
+			e.step=j;e.rush=Vector2.ZERO;shots=[];dangers=[];beams=[];pools=[];e.erase("flight");e.hp=e.max*(.9 if j<=3 else .35)
 			enemy_attack(e)
-			if shots or dangers or e.rush!=Vector2.ZERO:phases+=1
+			if shots or dangers or e.rush!=Vector2.ZERO or beams or pools or e.has("flight"):phases+=1
 		enemies.erase(e)
 		check(phases==6,"variações em duas fases • "+NAMES[k])
-	shots=[];dangers=[];shimmer=[];fx=[]
+	shots=[];dangers=[];shimmer=[];fx=[];beams=[];pools=[]
+	for child in enemies.duplicate():
+		if child.get("child",false):enemies.erase(child)
 	a=party[0];b=party[1]
 	for k in 9:
 		a.x=pos(bosses[k]+Vector2i(-2,5));b.x=a.x+Vector2(59,9);a.nt=0;b.nt=0
@@ -727,6 +748,9 @@ func tests():
 					simulate(.025)
 					if i==76:await frame("chefe"+str(k))
 				check(e.step>=2,"ciclos de ataque "+NAMES[k])
+				if live_keys(e):
+					for child in enemies.duplicate():
+						if child.get("role","")=="lock":hit(a,child,2000,2)
 				a.gear.sword=k;equip(a,"sword");a.x=e.x+Vector2(0,24);a.aim=Vector2.UP
 				for strike in 130:
 					if e.hp<=0:break
@@ -835,3 +859,125 @@ func avatar_checks():
 		rotation.append(facing)
 		title_action("next")
 	check(rotation==[0,2,3,1] and facing==0,"giro completo do personagem")
+
+func fauna_tests():
+	pad_checks()
+	for k in 9:
+		command(-1,"help")
+		var user=party[0]
+		user.menu=3;user.page=k;user.bookidx=0
+		menu_input(user,"next");menu_input(user,"up")
+		check(user.page==k+1 and user.bookidx==roster(k).size()-1,"bestiário de "+LAND[k])
+		user.menu=0
+	var prev=[party,enemies,shots,fx,pops,shimmer,dangers,pools,beams,links_fx,progress,solved,known,grid,seen,linked]
+	party=party.duplicate(true);solved={};known={};grid=grid.duplicate();seen={};linked=[0]
+	for a in party:a.ifr=500.
+	for i in Fauna.TITLES.size():
+		var k=Fauna.AREA[i];progress=k+int(i>=60)
+		var q=bosses[k]
+		clear_area(q,10)
+		party[0].x=pos(q)+Vector2(46,0);party[1].x=pos(q)+Vector2(-57,14)
+		enemies=[];shots=[];fx=[];pops=[];shimmer=[];dangers=[];beams=[];pools=[];links_fx=[]
+		var e=spawn(q,k,i>=51,0,i)
+		e.hp*=.91
+		for j in (485 if i>=73 else 150):
+			if j==206 and i>=73:e.hp=e.max*.42
+			ai(.045);update_shots(.045)
+			if e.hp<=0:break
+		check(e.step>0 and species(e)==i and e.x.is_finite(),"comportamento • "+foe_name(e))
+		if i>=73:
+			check(e.step>=7 and i in Fauna.EXTRA[k],"duas fases • "+foe_name(e))
+			if i==74:
+				check(e.chain.size()==9 and e.has("brood"),"nove segmentos e duas crias")
+				e.height=0.
+				var prev_hp=e.hp
+				shots=[]
+				enemies=[e]
+				projectile(e.chain[4],Vector2.RIGHT,0,20,2)
+				update_shots(.02)
+				check(prev_hp-e.hp>=30 and shots.is_empty(),"disparo na pérola e consumo do projétil")
+				var u=party[0]
+				u.x=pos(tile(e.chain[4])+Vector2i.LEFT)
+				pad_front(u,Vector2.RIGHT)
+				check(pearl_strike(u,e,u.aim,6),"golpe na pérola com analógico esquerdo")
+			if i==76:
+				var before=e.hp
+				hit(party[0],e,9000,2)
+				check(live_keys(e) and before==e.hp,"lacres em órbita")
+		if i>=60:
+			for a in enemies.duplicate():
+				if a.get("role","")=="lock":hit(party[0],a,9000,2)
+			hit(party[0],e,50000,2)
+			check(progress==k+1 and solved.has(-i),"eco sem selo • "+foe_name(e))
+	check(challenges_done()==19,"todos os ecos")
+	progress=9;enemies=[];pools=[];beams=[];links_fx=[]
+	var levi=spawn(bosses[4],4,true,0,70)
+	levi.hp=levi.max*.6;levi.step=1;levi.aimpoint=levi.x+Vector2(34,0)
+	enemy_attack(levi);flight_tick(levi,.60)
+	check(enemies.size()==4 and levi.has("split"),"Espinha de Marfim chama três crias")
+	enemy_attack(levi);flight_tick(levi,.60)
+	check(enemies.size()==4,"a divisão só acontece uma vez")
+	var hero=party[0];hero.x=levi.home;hero.ifr=0;hero.hp=100;hero.guard=false
+	beams=[];beam(hero.x-Vector2(48,0),hero.x+Vector2(48,0),4)
+	fx_tick(.3);check(hero.hp==100,"aviso de raio não causa dano")
+	fx_tick(.44);check(hero.hp<100,"feixe ativo acerta o alvo")
+	hero.ifr=0;var hp=hero.hp;hero.x.y+=25
+	fx_tick(.05);check(hero.hp==hp,"é possível sair do feixe")
+	var shielded=spawn(bosses[8],8,true)
+	hit(hero,shielded,200,2)
+	check(live_keys(shielded) and shielded.hp==shielded.max,"lacres bloqueiam o ataque inicial")
+	for lock in enemies.duplicate():
+		if lock.get("role","")=="lock":hit(hero,lock,3000,2)
+	hit(hero,shielded,100,2)
+	check(shielded.hp<shielded.max,"quebrar lacres expõe o guardião")
+	var a=party[0]
+	solved={};progress=0;enemies=[];a.row=0;a.station=HOME+Vector2i(0,-4);a.x=pos(a.station+Vector2i.DOWN)
+	a.menu=6;a.ch=0;menu_input(a,"next");menu_input(a,"use")
+	check(enemies.is_empty() and a.ch==1,"eco bloqueado")
+	progress=1;menu_input(a,"use")
+	check(enemies.filter(func(z):return z.boss).size()==1 and species(enemies[0])==60 and a.menu==0,"invocar pelo pergaminho")
+	var b=party[1];b.menu=6;b.station=a.station;b.x=pos(a.station+Vector2i.DOWN);b.row=0;b.ch=1
+	menu_input(b,"use")
+	check(enemies.filter(func(z):return z.boss).size()==1 and a.x.distance_to(b.x)<40,"dupla na mesma arena sem duplicação")
+	party=prev[0];enemies=prev[1];shots=prev[2];fx=prev[3];pops=prev[4];shimmer=prev[5];dangers=prev[6];pools=prev[7];beams=prev[8];links_fx=prev[9]
+	progress=prev[10];solved=prev[11];known=prev[12];grid=prev[13];seen=prev[14];linked=prev[15]
+
+func pad_checks():
+	var a=player(0,1)
+	var b=player(1,1)
+	var old_grid=grid;var old_enemies=enemies;var old_boxes=boxes
+	grid=grid.duplicate();enemies=[];boxes={}
+	var q=HOME+Vector2i(26,7);clear_area(q,7)
+	pad_front(b,Vector2.LEFT)
+	for i in 8:
+		var d=Vector2.from_angle(i*PI/4.)
+		var cell_dir=Vector2i(d.round())
+		var ok=true
+		for dx in [-7.,0.,7.]:
+			for dy in [-7.,0.,7.]:
+				a.x=pos(q)+Vector2(dx,dy);pad_front(a,d)
+				pad_front(a,Vector2.ZERO)
+				ok=ok and a.target==q+cell_dir and a.aim.dot(d)>.999 and b.front==Vector2i.LEFT
+		check(ok,"controle • uma casa adiante "+str(cell_dir))
+	a.x=pos(q);pad_front(a,Vector2.RIGHT)
+	grid[q+Vector2i.LEFT]="bench";interact(a)
+	check(a.menu==0,"não interage com bancada atrás")
+	grid[q+Vector2i.RIGHT]="bench";interact(a)
+	check(a.menu==1 and a.station==q+Vector2i.RIGHT,"bancada à frente")
+	a.menu=0;grid[q+Vector2i.RIGHT]="";grid[q+Vector2i.LEFT]=""
+	var f=spawn(q+Vector2i.RIGHT,0)
+	var rear=spawn(q+Vector2i.LEFT,0)
+	a.gear.sword=1;equip(a,"sword");action(a);animate(a,.4)
+	check(f.hp<f.max and rear.hp==rear.max,"golpe para frente")
+	a.act={};a.cd=0;equip(a,"pick");grid[q+Vector2i.UP]="tree"
+	pad_front(a,Vector2.UP);action(a);animate(a,.5)
+	check(quantity(a,"log")==4,"colheita sem mira manual")
+	pad_front(a,Vector2.DOWN);a.cd=0;add(a,"torch");equip(a,"torch")
+	action(a);a.x+=Vector2(0,16);pad_front(a,Vector2.ZERO);animate(a,.5)
+	check(cell(q+Vector2i.DOWN*2)=="torch","construção acompanha a mudança de casa")
+	a.x=pos(q);a.cd=0;add(a,"rod");equip(a,"rod")
+	grid[q+Vector2i.DOWN]="sea";pad_front(a,Vector2.ZERO);interact(a)
+	check(a.line==q+Vector2i.DOWN,"pesca no primeiro tile")
+	a.line=null;pad_front(a,Vector2(.08,.1))
+	check(a.front==Vector2i.DOWN,"zona morta preserva direção")
+	grid=old_grid;enemies=old_enemies;boxes=old_boxes
