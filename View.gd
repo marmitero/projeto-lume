@@ -334,7 +334,11 @@ func charge(e,v):
 	var t=1-e.warn/(.62 if e.boss else .44)
 	var axis=Vector2.from_angle(e.ang)
 	var length=116 if e.boss else 53
-	var dash=(e.boss and ((e.k==0 and e.step%2==0) or (e.k in [5,8] and e.step%3==0))) or (not e.boss and e.type==0)
+	var sid=g.species(e)
+	if sid>=73:c=Color(g.GEM[sid-73])
+	var dash=(sid in [0,1,5,7,8,9,10,11,13,19,23,30,35,37,43,47] or (sid==51 and e.step%2==0 and e.step%3!=1) or (sid==52 and e.step%2==0) or (sid==53 and e.hp<e.max*.5) or (sid in [59,62] and e.step%3==0) or sid==71 or (sid in [74,78] and e.step%3==0))
+	if sid in [2,3,6,17,21,27,33,39,41,60,63,64,66,67,68,70] or sid==51 and e.step%3==1:
+		arc_px(point(e.aimpoint),30 if e.boss else 18,c,0,TAU,2)
 	var r=(48 if e.boss else 20)*(1-t*.67)
 	for j in 6:
 		var a=TAU*j/6+g.clock*3
@@ -349,6 +353,7 @@ func charge(e,v):
 			for i in [-1,1]:line_px(v,u,u-axis*5+axis.orthogonal()*4*i,white)
 	glow(e.x,58+43*t,c)
 func floor_effects():
+	tide_fx()
 	for a in g.dangers:
 		if a[0].distance_to(p.x)>386:continue
 		var u=point(a[0]);var c=Color(g.COLORS[a[4]])
@@ -395,7 +400,14 @@ func special():
 				var side=Vector2.from_angle(j*7.7+floor(s.age*11))
 				var u=a+side*(10-7*ratio)*z
 				rect(u.x,u.y,z,z,Color(c,ratio))
-		if s.sk==11:
+		if s.get("style","")=="bubble":
+			core_px(v,7,Color(mint,.26));arc_px(v,7,mint,0,TAU)
+			arc_px(v,6,white,3.4,1.1,2);flare(v-Vector2(3,3)*z,white,2)
+		elif s.get("style","")=="spear":
+			var dir=s.v.normalized()
+			shaft(v,-dir*13,dir*4,gold,2)
+			for j in [-1,1]:line_px(v,dir*6,dir+dir.orthogonal()*j*3,white,2)
+		elif s.sk==11:
 			sprite("bomb",v.x,v.y+9*z,z);flare(v+Vector2(3,-7)*z,gold,3)
 		else:
 			core_px(v,5,Color(c.darkened(.23),.87));core_px(v,4,c)
@@ -453,7 +465,7 @@ func _draw():
 				objects.append([g.pos(a).y+5,g.pos(a),t,a,k,h])
 	ocean.paint()
 	for e in g.enemies:
-		if g.open(e.k) and e.hp>0 and p.x.distance_to(e.x)<390 and (g.seen.has(g.tile(e.x)) or e.awake or e.warn>0):objects.append([e.x.y,e.x,"enemy",e])
+		if g.open(e.k) and e.hp>0 and p.x.distance_to(e.x)<390 and (g.seen.has(g.tile(e.x)) or e.awake or e.warn>0):objects.append([e.x.y-(115 if g.species(e)>=73 else 0),e.x,"enemy",e])
 	for i in g.alive:
 		var a=g.party[i]
 		if p.x.distance_to(a.x)<380:objects.append([a.x.y,a.x,"hero",a])
@@ -469,21 +481,7 @@ func _draw():
 			shadow(x,y+4*z,9,3)
 			actor(a,v,tm)
 		elif t=="enemy":
-			var h=int(tm*4+a.k)%2
-			var r=42 if a.boss else 12
-			shadow(x,y+3*z,r,8 if a.boss else 3)
-			if a.warn>0:charge(a,v)
-			if a.rush.length()>20:
-				var direction=a.rush.normalized()
-				for sign1 in [-1,1]:
-					var j=direction.orthogonal()*sign1*(22 if a.boss else 8)
-					line_px(v,j,j-direction*34,Color(g.COLORS[a.k]),2)
-			var foot=y+z*(17 if a.boss else 6)+z*round(sin(tm*5)*2)
-			var tint=Color(2,1.65,1.65) if a.hit>0 else [Color.WHITE,Color(.75,1,1.3),Color(1.3,.9,.74)][a.type]
-			sprite(("boss" if a.boss else ["mob","bat","slug"][a.type])+str(a.k)+str(h),x,foot,z,tint)
-			if a.boss:glow(o,150,"bd8488");glow(o-Vector2(0,38),74,"815352")
-			elif a.hp<a.max:
-				rect(x-18,y-24*z,36,4,dark);rect(x-18,y-24*z,36*a.hp/a.max,3,pink)
+			creature(a,v)
 		else:
 			var k=obj[4];var h=obj[5]
 			if t=="ore" or t=="stone":
@@ -625,7 +623,7 @@ func title_menu():
 				for j in range(-3,4):rect(140-abs(j)*3,y-12+j*4,14-abs(j)*3,4,mint)
 			txt(178,y,["Jogar","Opções","Sair"][i],32,mint if i==g.selected else muted)
 			hit(112,y-42,370,58,i,"use")
-		txt(1232,682,"v1.4",16,muted,2)
+		txt(1232,682,"v1.6",16,muted,2)
 	else:
 		var page=g.screen
 		var header={"worlds":"Escolher mundo","people":"Personagem de J"+str(g.travelers.size()+1),"editor":"Criar personagem","new_world":"Criar mundo","controls":"Como jogar?","settings":"Opções"}[page]
@@ -734,7 +732,7 @@ func meters(q):
 		txt(204,y+14,"XP" if i==3 else str(ceili(m[2]))+"/"+str(m[3]),13,white,2)
 		sprite(m[0],25,y+20,1.2 if i!=2 else 1)
 	var bx=14
-	for effect in [["meat",p.buff,mint],["wire",p.slow,pink],["pet",p.summon,mint],["food",1 if p.food<20 else 0,pink]]:
+	for effect in [["meat",p.buff,mint],["wire",p.slow,pink],["seed",p.get("root",0.),pink],["pet",p.summon,mint],["food",1 if p.food<20 else 0,pink]]:
 		if effect[1]>0:
 			rect(bx,119,33,30,dark);border(bx,119,33,30,effect[2]);sprite(effect[0],bx+16,141,1)
 			if effect[0]!="food":txt(bx+30,147,str(ceili(effect[1])),12,effect[2],2)
@@ -1008,7 +1006,14 @@ func hud():
 	var q=g.tile(p.x)
 	if not p.menu:
 		var v=point(g.pos(p.target))
-		if p.bar[p.slot] in ["sword","bow","staff","bomb","scepter","grenade"]:
+		if pad:
+			for corner in [Vector2(-1,-1),Vector2(-1,1),Vector2(1,-1),Vector2(1,1)]:
+				var pt=v+corner*7*z
+				var u=pt-Vector2(corner.x*3*z,0)
+				var l=pt-Vector2(0,corner.y*3*z)
+				seg(pt,u,dark,z+2);seg(pt,l,dark,z+2)
+				seg(pt,u,mint,z);seg(pt,l,mint,z)
+		elif p.bar[p.slot] in ["sword","bow","staff","bomb","scepter","grenade"]:
 			var u=size*.5+p.aim*34*z
 			rect(u.x-6,u.y-1,12,2,white);rect(u.x-1,u.y-6,2,12,white)
 		elif p.bar[p.slot] in ["pick","hoe","can",""] or p.bar[p.slot] in g.BUILD:
@@ -1022,14 +1027,14 @@ func hud():
 			if g.near(q,g.bosses[g.progress])>9:sprite("light",u.x,u.y+11,1.2)
 		for e in g.enemies:
 			if e.boss and e.awake and e.x.distance_to(p.x)<260 and e.hp>0:
-				var by=510 if point(e.x).y<292 else 157
-				rect(w*.5-144,by,288,32,dark);txt(w*.5,by+20,g.NAMES[e.k],16,white,1);bar(w*.5-140,by+23,280,7,e.hp/e.max,pink);break
+				var by=501 if point(e.x).y<388 else 157
+				rect(w*.5-144,by,288,32,dark);txt(w*.5,by+20,g.foe_name(e),16,white,1,280);bar(w*.5-140,by+23,280,7,e.hp/e.max,pink);break
 		hotbar(643,pad,false)
 	if not p.menu or (p.menu==1 and p.tab!=6):meters(q)
 	if not p.menu and p.nt<=0 and not p.line:
 		var what=g.cell(p.target)
 		if what in ["anvil","merchant","closed","scroll","chest","beacon","bed","oven","pot","gate","soil","crop","rune","bench","cow","grave"]:
-			var action="Pedido" if what=="scroll" else "Regar" if what=="soil" else g.title(what)
+			var action="Pedido e ecos" if what=="scroll" else "Regar" if what=="soil" else g.title(what)
 			var prompt=("A   " if pad else "E   ")+action
 			rect(w*.5-105,554,210,28,dark);txt(w*.5,574,prompt,15,mint,1)
 	if p.menu==1:
@@ -1049,8 +1054,9 @@ func menu(pad):
 	txt(x+21,81,head,25,gold)
 	txt(x+550,80,"B  Voltar" if pad else "Esc  Voltar",15,muted,2)
 	if p.menu==6:
+		if challenge_panel(x,pad):return
 		var r=g.task(p)
-		sprite("scroll",w*.5,198,4)
+		sprite("scroll",w*.5,213,3)
 		txt(w*.5,249,g.LAND[p.row],24,mint,1)
 		txt(w*.5,301,g.LORE[p.row],16,white,1,526)
 		txt(w*.5,378,"Pedido de provisões",18,gold,1)
@@ -1063,7 +1069,10 @@ func menu(pad):
 		txt(w*.5,642,"Setas  Mover    •    Q/R ou LB/RB  Zoom    •    A/E  Marcar",14,white,1)
 		return
 	if p.menu==3:
-		var lines=["Nove guardiões roubaram a luz das marés.","Siga o eco da bússola e procure os portais a pé.","Mãos livres em árvores. 4 madeiras fazem a bancada.","","Mover     WASD  /  analógico esquerdo","Mirar     mouse  /  analógico direito","Usar item     clique esquerdo  /  RT ou X","Interagir e pescar     E ou clique direito  /  A","Esquiva    espaço / B     •     Escudo    Shift / LT","Atalho     números ou roda  /  LB e RB","Comer     Q  /  direcional cima","Retornar ao farol     R  /  direcional baixo","Mochila   Tab ou I / Y     •     Talentos   C / L3","Mapa     M  /  View     •     Pausa   Esc  /  Start","","Minere veios brilhantes. Funda 4 minérios e faça","a próxima picareta na bigorna. Use pontes na água.","Are com a enxada, plante e use o regador.","Na dupla, o mundo segue enquanto você cria itens."]
+		if p.get("page",0)>0:
+			field_guide(x,pad);return
+		txt(w*.5,627,"‹    "+("LB / RB" if pad else "Q / R")+"    •    Bestiário das nove regiões    ›",17,gold,1)
+		var lines=["Nove guardiões roubaram a luz das marés.","Siga o eco da bússola e procure os portais a pé.","Mãos livres em árvores. 4 madeiras fazem a bancada.","","Mover     WASD  /  analógico esquerdo","Mira     mouse  /  uma casa à frente no controle","Usar item     clique esquerdo  /  RT ou X","Interagir e pescar     E ou clique direito  /  A","Esquiva    espaço / B     •     Escudo    Shift / LT","Atalho     números ou roda  /  LB e RB","Comer     Q  /  direcional cima","Retornar ao farol     R  /  direcional baixo","Mochila   Tab ou I / Y     •     Talentos   C / L3","Mapa     M  /  View     •     Pausa   Esc  /  Start","","Minere veios brilhantes. Funda 4 minérios e faça","a próxima picareta na bigorna. Use pontes na água.","Are com a enxada, plante e use o regador.","Na dupla, o mundo segue enquanto você cria itens."]
 		for j in lines.size():txt(x+23,119+26*j,lines[j],16,mint if j==0 or j==15 else white,0,520)
 		return
 	var tabs=["Depositar","Retirar"] if p.menu==5 else ["Destino"]
@@ -1110,3 +1119,227 @@ func pause_menu():
 		if j==g.pause_idx:rect(x-195,207+46*j,390,44,Color("28435b"))
 		txt(x,234+46*j,a[j],18,mint if j==g.pause_idx else white,1)
 	txt(x,552,"Reconecte o controle para continuar" if g.disconnected else "Enter / A  Confirmar     Esc / B  Voltar",15,pink if g.disconnected else muted,1)
+
+const FaunaArt=preload("res://arte/fauna.png")
+const GiantArt=preload("res://arte/gigantes.png")
+func giant(row,idx,center,s,tint,flip=false):
+	var dims=Vector2(160,128)
+	var src=Vector2(idx,row)*dims
+	var corner=(center-dims*s*.5).round()
+	var size=dims*s
+	if flip:size.x=-size.x
+	dst.draw_texture_rect_region(GiantArt,Rect2(corner,size),Rect2(src,dims),tint)
+	if g.capture:records.append(["g",src.x,src.y,dims.x,dims.y,corner.x,corner.y,s,tint.to_html(),flip])
+
+func colossus(a,v,shift,tint):
+	var row=g.species(a)-73
+	var c=Color(g.GEM[row])
+	var t=g.clock
+	var f=int(t*10.)%12
+	var center=v+Vector2(0,shift-21)*z
+	if row==1:
+		center.y+=10*z
+		if a.has("chain"):
+			for j in range(a.chain.size()-1,-1,-1):
+				var pt=point(a.chain[j])
+				var size=(1.-.056*j)*z
+				giant(6,1 if j==4 else 3 if j in [1,6] else 0,pt,size,tint)
+				if j==4:
+					glow(a.chain[j],32,gold)
+	if a.awake:
+		glow(a.x-Vector2(0,39),90,c*.69)
+		for j in 12:
+			var alpha=fposmod(t*.7+j*.473,1.)
+			var tip=center+Vector2(59*sin(t*1.33+j*4.56),40.-alpha*92.).round()*z
+			if j%4==0:flare(tip,c,2+sin(alpha*PI))
+			else:rect(tip.x,tip.y,z,2*z,Color(c,sin(alpha*PI)))
+		if a.warn>0:
+			var r=51+a.warn*29
+			for j in 3:arc_px(center,r,c,t*4.+j*TAU/3,1.35,1)
+	giant(row,f,center,z,tint,a.get("rightward",false))
+	if row==1 and g.pearl(a):
+		var weak=point(a.chain[4])
+		arc_px(weak,11,gold,-t*3,4.5)
+		flare(weak,gold,4+sin(t*8))
+	if a.awake and a.warn>0:
+		for j in [-1,1]:
+			var pt=center+Vector2(44*j,-11+sin(t*5)*9)*z
+			flare(pt,c,6+sin(t*8)*2)
+			flare(pt,white,3)
+
+func specimen(id,frame_id,center,scale_factor,tint=Color.WHITE):
+	if id>=73:
+		giant(id-73,int(g.clock*10.)%12 if scale_factor>1 else 0,center,scale_factor*.56,tint)
+		return
+	var n=id if id<51 else id-51
+	var dims=Vector2(40,40) if id<51 else Vector2(96,88)
+	var cols=48 if id<51 else 20
+	var cell_id=n*4+frame_id
+	var src=Vector2(cell_id%cols,cell_id/cols)*dims
+	if id<51:src.y+=448
+	var corner=(center-dims*scale_factor*.5).round()
+	dst.draw_texture_rect_region(FaunaArt,Rect2(corner,dims*scale_factor),Rect2(src,dims),tint)
+	if g.capture:records.append(["f",src.x,src.y,dims.x,dims.y,corner.x,corner.y,scale_factor,tint.to_html()])
+func creature(a,v):
+	var id=g.species(a)
+	var c=Color(g.COLORS[a.k])
+	var tm=g.clock
+	var role=a.get("role","")
+	var r=29 if a.boss else 11
+	var alt=a.get("height",0.)
+	shadow(v.x,v.y+4*z,r,7 if a.boss else 3)
+	if a.warn>0:charge(a,v)
+	if a.has("flight"):
+		var dest=point(a.flight.to)
+		var amount=a.flight.time/a.flight.len
+		var radius=30 if a.boss else 18
+		core_px(dest,radius,Color(c,.18))
+		arc_px(dest,radius,c,0,TAU,2);arc_px(dest,radius,white,-PI*.5,TAU*(1-amount))
+		if alt< -3:
+			arc_px(v,r*.8,c,tm*4,4.,2);arc_px(v,r*.56,white,-tm*4,3.2)
+			for j in 6:
+				var u=v+Vector2.from_angle(j*1.047+tm*3)*r*z
+				flare(u,c,2)
+			glow(a.x,40,c);return
+	if id in [18,35] and not a.awake and a.hp>=a.max and role=="":
+		sprite("bush3" if id==18 else "ore6",v.x,v.y+9*z,z)
+		if sin(tm*3)>.72:flare(v-Vector2.UP*z*2,c,2)
+		return
+	var shift=-alt+sin(tm*5+id)*(2. if a.boss or id in [16,22,34,42,45] else .7)
+	var center=v+Vector2(0,(shift-(13 if a.boss else 7))*z)
+	if a.rush.length()>20:
+		var axis=a.rush.normalized()
+		for j in [-1,1]:
+			var u=axis.orthogonal()*j*(22 if a.boss else 8)
+			line_px(v,u,u-axis*32,c,2)
+			line_px(v,u,u-axis*14,white,1)
+	if id in [59,71,76] and a.awake:
+		for other in g.enemies:
+			if other.hp>0 and other.get("link",-1)==id and other.get("role","")=="lock":
+				var link=point(other.x)-Vector2(0,8*z)
+				seg(center,link,Color(c,.6),4*z);seg(center,link,white,z)
+				flare(center.lerp(link,fmod(tm*1.5,1.)),c,4)
+	if role!="":
+		c=mint if role=="heal" else gold if role=="ember" else pink
+		arc_px(center,19,c,tm*3,4.7,2);glow(a.x,48,c)
+	var frame_id=int(tm*(9 if a.warn>0 else 5)+id)%4
+	var tint=Color(2,1.55,1.65) if a.hit>0 or (a.warn>0 and a.warn<.12) else Color.WHITE
+	if id==2 and not a.awake:tint=Color(.83,.91,.99)
+	if a.boss:
+		glow(a.x,133,Color("a38a8c"));glow(a.x-Vector2(0,37),79,Color("765d67"))
+		if a.hp<a.max*.5:
+			for j in 7:
+				var o=center+Vector2(sin(j*7.1+tm*2)*33,24-fposmod(j*13+tm*31,62)).round()*z
+				flare(o,c,2)
+	if a.has("fuse"):core_px(v,22,Color(c,.35));arc_px(v,23,white,0,TAU*(1-a.fuse/.56))
+	if id>=73:colossus(a,v,shift,tint)
+	else:specimen(id,frame_id,center,z,tint)
+	if a.get("shell",0.)>0 or (id in [1,38,43] and a.warn>0):
+		arc_px(center,r+8,mint,a.ang-1.39,2.78,3)
+		arc_px(center,r+9,white,a.ang-1.39,2.78)
+	if not a.boss and (a.hp<a.max or role!=""):
+		rect(v.x-18,v.y-26*z,36,4,dark);rect(v.x-18,v.y-26*z,36*a.hp/a.max,3,pink if role=="" else c)
+func tide_fx():
+	for a in g.beams:
+		if a.x.distance_to(p.x)>550:continue
+		var u=point(a.x);var v=point(a.end);var delta=a.end-a.x
+		var c=Color(a.get("tone",g.COLORS[a.k]))
+		var axis=delta.normalized().orthogonal()
+		if a.wait>0:
+			seg(u,v,Color(c,.19),z*a.r*2)
+			for j in [-1,1]:
+				var offset=axis*j*a.r*z
+				seg(u+offset,v+offset,c,z)
+			for j in 6:
+				var b=u.lerp(v,fposmod(j/6.+g.clock*.63,1.))
+				rect(b.x,b.y,2*z,2*z,white)
+			flare(u,c,3+6*(1.-a.wait/a.delay))
+		else:
+			for j in 4:
+				var col=[Color(c,.23),c.darkened(.15),c.lerp(white,.54),white][j]
+				seg(u,v,Color(col,col.a*minf(1.,a.t*7)),z*a.r*[3.2,1.99,1.1,.44][j])
+			for j in 6:
+				var q=j/6.+.08
+				if a.get("tone","")==g.GEM[0]:
+					var base=u.lerp(v,j/6.)
+					for h in 4:
+						var next=u.lerp(v,(j+(h+1.)*.25)/6.)
+						if h!=3:next+=axis*z*round(13*sin(j*99+h*52+floor(g.clock*24)*87))
+						seg(base,next,c,z*3);seg(base,next,white,z)
+						base=next
+				glow(a.x.lerp(a.end,q),41,c*.72)
+				flare(u.lerp(v,q)+axis*z*round(sin(g.clock*42+j*12)*a.r),white,3)
+	for a in g.pools:
+		if p.x.distance_to(a.x)>385:continue
+		var u=point(a.x);var r=a.r
+		var c=Color({"void":"cc70ff","acid":"b1f248","fire":"ff5931","wax":"49c2ff","root":"77e985"}[a.kind])
+		if a.wait>0:
+			core_px(u,r,Color(c,.17));arc_px(u,r,c,0,TAU)
+			arc_px(u,r,white,-PI/2,TAU*(1.-a.wait/a.delay));continue
+		if a.kind=="void":
+			glow(a.x,78,c*.72)
+			for j in 4:
+				var d=1.-fposmod(g.clock*.9+j*.25,1.)
+				arc_px(u,12+66*d,Color(c,1.-d),g.clock*4+j*1.57,1.6,2)
+			core_px(u,r,Color("180a30"))
+		var fade=minf(1.,a.t*4)
+		core_px(u,r,Color(c.darkened(.47),.51*fade))
+		arc_px(u,r,c,g.clock,5.8,1)
+		for j in 8:
+			var v=u+(Vector2.from_angle(2.4*j+g.clock*.41)*sqrt(j/9.)*r).round()*z
+			var t=fposmod(j*.73+g.clock*1.55,1.)
+			if a.kind=="fire":
+				line_px(v,Vector2.ZERO,Vector2(sin(t*5)*2,-t*13),Color(c,fade),3)
+				line_px(v,Vector2.ZERO,Vector2(0,-t*7),gold,2)
+			else:arc_px(v,2+t*3,Color(c.lerp(white,.5),1.-t),j,5.)
+		glow(a.x,r*2.2,c*.62)
+	for a in g.links_fx:
+		var u=point(a[0]);var v=point(a[1])
+		seg(u,v,Color(mint,a[2]),z*3);flare(u.lerp(v,1-a[2]/.62),mint,5)
+func challenge_panel(x,pad):
+	var opt=g.Fauna.EXTRA[p.row]
+	var ch=p.get("ch",0)
+	rect(x+20,98,532,40,Color("28455a"))
+	var label="Pedido" if ch==0 else "Eco "+str(ch)+" / "+str(opt.size())
+	txt(w*.5,124,"‹     "+label+"     ›",18,mint,1)
+	txt(w*.5,631,("LB / RB" if pad else "Q / R")+"   Alternar pedido e ecos     •     "+str(g.challenges_done())+" / 19",15,muted,1)
+	if ch==0:return false
+	var id=opt[ch-1]
+	txt(w*.5,184,g.LAND[p.row],18,gold,1)
+	specimen(id,int(g.clock*5)%4,Vector2(w*.5,312),3)
+	txt(w*.5,478,g.Fauna.TITLES[id],23,mint,1)
+	txt(w*.5,510,g.Fauna.TIPS[id],15,white,1,516)
+	var line="A / E    Convocar    •    24 moedas e 2 barras"
+	if g.solved.has(-id):line="A / E    Repetir    •    5 moedas e 1 barra"
+	for foe in g.enemies:
+		if foe.hp>0 and g.species(foe)==id:line="A / E    Entrar na luta"
+	if g.progress<=p.row:line="Vença "+g.NAMES[p.row]+" para liberar"
+	txt(w*.5,578,line,17,gold,1,514)
+	return true
+
+func field_guide(x,pad):
+	var k=p.page-1
+	var group=g.roster(k)
+	var sid=group[p.bookidx]
+	var tone=Color(g.COLORS[k])
+	txt(x+25,113,g.LAND[k],18,mint)
+	for i in group.size():
+		var id=group[i];var y=126+i*40
+		rect(x+18,y,266,38,Color("2c5162") if p.bookidx==i else Color("182d43"))
+		if i==p.bookidx:rect(x+18,y,4,38,tone)
+		specimen(id,0,Vector2(x+46,y+20),1. if id<51 else .40)
+		txt(x+73,y+25,g.Fauna.TITLES[id],14,gold if id>=51 else white,0,203)
+	var mid=x+423
+	txt(mid,158,"Inimigo" if sid<51 else "Guardião" if sid<60 else "Eco opcional",17,gold,1)
+	rect(mid-126,178,252,222,Color("0a2031"))
+	specimen(sid,int(g.clock*5)%4,Vector2(mid,292),5 if sid<51 else 2.6)
+	txt(mid,431,g.Fauna.TITLES[sid],18,mint,1,253)
+	var words=""
+	var y=465
+	for word in g.Fauna.TIPS[sid].split(" "):
+		if font.get_string_size(words+" "+word,HORIZONTAL_ALIGNMENT_LEFT,-1,15).x>243:
+			txt(mid,y,words,15,white,1);words="";y+=21
+		words+=((" " if words else "")+word)
+	txt(mid,y,words,15,white,1)
+	if sid>=60:txt(mid,569,"Eco vencido" if g.solved.has(-sid) else "Use o pergaminho local",14,gold,1)
+	txt(w*.5,621,"‹    "+("LB / RB" if pad else "Q / R")+"   Região    •    ↑ ↓   Criatura    •    "+str(k+1)+" / 9    ›",16,mint,1)

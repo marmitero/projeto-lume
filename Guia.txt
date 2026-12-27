@@ -1,4 +1,46 @@
-﻿LUME DAS MARÉS   /   1.4   /   Windows x64   /   Português brasileiro
+﻿LUME DAS MARÉS   /   1.6   /   Windows x64   /   Português brasileiro
+
+COLOSSOS DA MARÉ
+
+Selva das Lanternas   •   Alísea do Trovão
+Lago de Vidro   •   Serpente dos Recifes
+Jardim de Ametista   •   Nivária da Geada
+Muralhas de Sal   •   Regente do Astrolábio
+Abismo Violeta   •   Umbra das Duas Luas
+Caldeira Rubra   •   Draco da Fornalha
+
+Mova o analógico esquerdo e solte para manter a direção. Os quatro
+cantos verdes indicam a casa à frente, inclusive na diagonal. Use A
+para interagir ou X / RT para a ferramenta. Flechas, magias e bombas
+seguem nessa direção e mantêm o alcance. O mouse de J1 segue livre.
+
+BESTIÁRIO E ECOS
+
+Abra o guia com H ou R3. Use Q/R ou LB/RB para alternar entre o manual
+e as nove regiões. Suba e desça na lista para ler as dicas de combate.
+Você também pode clicar no rodapé e nos nomes ou usar a roda do mouse.
+
+Há 51 criaturas, nove guardiões da campanha e dezenove chefes opcionais.
+A vitória contra o guardião libera os ecos da região. Abra o pergaminho
+de pedidos próximo ao portal ou ao norte do farol inicial. Passe de
+Pedido para Eco com Q/R ou LB/RB. Confirme com E ou A para ir à arena.
+Na dupla, cada pessoa confirma o mesmo eco para ingressar na luta.
+Também é possível entrar a pé. Basta que um jogador o derrote para
+que ambos ganhem as recompensas naquela partida.
+
+O primeiro triunfo sobre cada eco rende 24 moedas e duas barras locais
+por jogador. A repetição concede cinco moedas e uma barra, além do
+prêmio comum pelo golpe final. Os ecos não consomem nem concedem selos.
+Abrir a partida depois da vitória final permite continuar os duelos.
+
+Nos ataques de raio, fuja da faixa translúcida antes que ela se acenda.
+Os círculos de queda acompanham a contagem para o impacto. Chamas e
+ácido continuam perigosos depois da explosão. Destrua os lacres ligados
+ao chefe por raios luminosos antes de tentar feri-lo.
+
+Antes de testar, faça uma cópia da pasta de salvamentos. O jogo lê mundos
+da 1.4, mas as informações novas não são suportadas pela versão antiga.
+A lista completa fica em Bestiario.txt.
 
 PERSONAGENS
 
@@ -47,7 +89,7 @@ em dupla. Em solo, os inimigos param enquanto o menu pessoal está aberto.
 
 COMANDOS                       TECLADO E MOUSE           CONTROLE
 Mover                          W A S D                   analógico esquerdo
-Mirar                          mouse na metade J1        analógico direito
+Mirar                          mouse na metade J1        uma casa à frente
 Usar item, minerar, atacar     botão esquerdo            X ou RT
 Interagir ou pescar            E ou botão direito        A
 Mudar item                     roda ou 1 a 0             LB ou RB
@@ -184,7 +226,7 @@ SOBREVIVÊNCIA
 
 PARTIDAS
 
-Extraia cada atualização em uma pasta própria. A versão 1.4 usa a mesma pasta de salvamentos das versões 1.2 e 1.3
+Extraia cada atualização em uma pasta própria. A versão 1.6 usa a pasta de salvamentos das versões 1.2 a 1.5
 %APPDATA%\Godot\app_userdata\Lume das Marés
 
 Ao iniciar sem um catálogo 1.2, o jogo procura expedicao11_1.sav até

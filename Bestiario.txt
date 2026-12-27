@@ -1,0 +1,265 @@
+﻿LUME DAS MARÉS    /    BESTIÁRIO   1.6
+
+
+1   PRAIA DO FAROL
+
+Inimigo  •  Chapéu de Sal
+Embala e investe em linha curta.
+
+Inimigo  •  Baluarte de Ostra
+Carapaça frontal enquanto prepara o tranco.
+
+Inimigo  •  Pingo de Mel
+Dorme até sofrer dano. Salta na posição marcada.
+
+Inimigo  •  Sapo de Brasa
+Saltarilho agressivo. Deixa uma brasa na queda.
+
+Inimigo  •  Pérola Fugitiva
+Salta duas vezes e espirra gotas.
+
+Guardião  •  Pinça de Coral
+Salta, bate as pinças e investe. Desvie para o lado.
+
+Eco  •  Sino de Espuma
+Quica sobre o alvo e solta pérolas vivas ao pousar.
+
+
+2   POÇOS DE ARGILA
+
+Inimigo  •  Arpoeiro de Barro
+Recua e lança dois arpões espaçados.
+
+Inimigo  •  Guarda da Várzea
+Estoca em linha e se expõe por um instante.
+
+Inimigo  •  Tatu de Turfa
+Escava e emerge no círculo de lama.
+
+Inimigo  •  Traça de Pavio
+Acelera em direção a quem carrega luz.
+
+Inimigo  •  Quebra-casco
+Investe e detona o solo ao arrancar.
+
+Inimigo  •  Zangão de Cera
+Persegue com investidas alternadas.
+
+Inimigo  •  Mandíbula Real
+Avança atrás de uma onda de impactos.
+
+Inimigo  •  Barril de Bile
+Explode após a corrida e deixa ácido.
+
+Inimigo  •  Berço de Breu
+Rompa a cápsula antes que as crias saiam.
+
+Guardião  •  Mariposa de Cera
+Orbita a arena, solta espirais e deixa cera no rasante.
+
+Eco  •  Caldeira de Cera
+Cospe ácido e incuba duas cápsulas. Elimine-as antes da eclosão.
+
+
+3   MURALHAS DE SAL
+
+Inimigo  •  Prospector de Sal
+Acelera e golpeia com a picareta.
+
+Inimigo  •  Fagulha Velada
+Lança fogo que incendeia o chão.
+
+Inimigo  •  Marreteiro
+Abre uma fissura com o martelo.
+
+Inimigo  •  Faísca de Latão
+Salta uma descarga entre três marcas.
+
+Inimigo  •  Broca de Bronze
+Ergue um escudo frontal e alterna tiros com avanço.
+
+Guardião  •  Sentinela de Sal
+Teleporta e conjura fissuras. Abaixo de meia vida passa a golpear de perto.
+
+Eco  •  Locomotiva de Sal
+Mísseis incendiários, artilharia cruzada e uma arrancada blindada.
+
+Eco  •  Regente do Astrolábio
+Quebre os dois lacres em órbita. Na segunda fase, fuja do centro após os raios.
+
+
+4   SELVA DAS LANTERNAS
+
+Inimigo  •  Olho de Samambaia
+Oculta-se em um arbusto e dispara uma flecha longa.
+
+Inimigo  •  Foice Verde
+Circula e corta pelos flancos.
+
+Inimigo  •  Dente-de-cipó
+Enraíza-se e prende os pés por um instante.
+
+Inimigo  •  Jarra de Néctar
+Salta e deixa veneno no ponto de queda.
+
+Inimigo  •  Cigarra de Jade
+Dispara duas asas de espinhos curvas.
+
+Inimigo  •  Andarilho Oco
+Caminha devagar e dá um bote curto.
+
+Inimigo  •  Caule de Mofo
+Dispara esporos que retardam.
+
+Guardião  •  Casco de Hera
+Cruza a arena com raios e planta bulbos de cura. Destrua os bulbos.
+
+Eco  •  Rainha das Urzes
+Alterna salto venenoso e chuva de espinhos.
+
+Eco  •  Arraia da Tempestade
+Raios em grade com corredores, seguidos de um anel de descargas.
+
+Eco  •  Alísea do Trovão
+Alterne os corredores livres dos raios. Corte as flores que curam a ave.
+
+
+5   LAGO DE VIDRO
+
+Inimigo  •  Siri de Cristal
+Cria bolhas que param no caminho.
+
+Inimigo  •  Anêmona de Aço
+Lança uma medusa seguida por um jato.
+
+Inimigo  •  Gota de Orvalho
+Salta e cria uma poça que desacelera.
+
+Inimigo  •  Oráculo Azul
+Cura aliados feridos ou lança um disparo.
+
+Inimigo  •  Sentinela de Vidro
+Acorda de perto e alinha um raio.
+
+Guardião  •  Manta da Névoa
+Mergulha entre vórtices, invoca anêmonas e inverte seus disparos.
+
+Eco  •  Náutilo Lunar
+Fecha a rota com bolhas suspensas e salta por cima delas.
+
+Eco  •  Espinha de Marfim
+Investidas longas, estilhaços radiais e crias quando ferida.
+
+Eco  •  Serpente dos Recifes
+Desvie do mergulho. A pérola dourada no corpo recebe dano dobrado.
+
+
+6   DUNAS DO SOL
+
+Inimigo  •  Besouro de Pólvora
+Dá dois rasantes e explode ao morrer.
+
+Inimigo  •  Véu de Areia
+Combina três adagas e uma sequência de cortes.
+
+Inimigo  •  Guardião do Cântaro
+Abre faixas de areia em cruz.
+
+Inimigo  •  Ninfa da Duna
+Salta de uma toca e dá uma estocada.
+
+Inimigo  •  Escaravelho Solar
+Traça uma curva de projéteis dourados.
+
+Inimigo  •  Vigia de Óleo
+Lança três bombas e ateia fogo à área.
+
+Guardião  •  Rei das Dunas
+Alterna escavação, orbes guiados, besouros e cruzes de areia.
+
+Eco  •  Orquídea de Osso
+Bate as garras, chama ninfas e fecha a arena deixando um corredor livre.
+
+
+7   JARDIM DE AMETISTA
+
+Inimigo  •  Gema Faminta
+Parece um veio até atacar de perto.
+
+Inimigo  •  Astrolábio
+Varre o chão com dois feixes em ângulo.
+
+Inimigo  •  Centelha Serrilhada
+Ataca em zigue-zague com uma cauda de impactos.
+
+Inimigo  •  Caramujo de Quartzo
+Fecha a concha e devolve uma salva de cristais.
+
+Inimigo  •  Varredor de Opala
+Alterna uma rajada giratória e um laser.
+
+Guardião  •  Tenaz de Opala
+Protege-se, abre uma espiral prismática e mira um feixe entre as garras.
+
+Eco  •  Coroa Boreal
+Miragens de gelo cruzam o feixe principal. Desvie do mergulho gelado.
+
+Eco  •  Nivária da Geada
+Saia do gelo antes do raio. Na volta do mergulho, passe entre as estacas.
+
+
+8   CALDEIRA RUBRA
+
+Inimigo  •  Calango de Magma
+Salta e espalha cinzas ardentes.
+
+Inimigo  •  Borboleta de Fornalha
+Lança fogo alternando as asas.
+
+Inimigo  •  Verme de Enxofre
+Emerge sob o alvo e exala fumaça cáustica.
+
+Inimigo  •  Colônia Rubra
+Divide-se em duas crias ao morrer.
+
+Guardião  •  Asa de Cinzas
+Persegue os dois jogadores com chuva de fogo e mergulha entre raios.
+
+Eco  •  Fole Vulcânico
+Salta e lança brasas. Destrua as brasas vivas antes que o curem.
+
+Eco  •  Muralha de Piche
+Destrua os dois lacres antes de atacar o centro. Evite a parede de impactos.
+
+Eco  •  Draco da Fornalha
+Escape pela lateral do sopro em V. Espere a investida antes de atacar.
+
+
+9   ABISMO VIOLETA
+
+Inimigo  •  Favo da Noite
+Incuba larvas sob uma cortina de disparos.
+
+Inimigo  •  Larva de Eclipse
+Atravessa o alvo, deixando rastros lentos.
+
+Inimigo  •  Saltador de Fenda
+Troca de posição e ataca de lado.
+
+Inimigo  •  Tecelã do Vazio
+Cria dois projéteis que corrigem a rota.
+
+Inimigo  •  Carrasco Estelar
+Fecha as laterais e golpeia o centro.
+
+Guardião  •  Devorador de Luz
+Três olhos protegem sua vida. Quebre-os e escape dos anéis e leques.
+
+Eco  •  Leviatã do Ocaso
+Ecos de feixes se fecham sobre o alvo entre mergulhos e orbes.
+
+Eco  •  Viúva de Porcelana
+Choca favos e cobre a arena com ácido e espectros.
+
+Eco  •  Umbra das Duas Luas
+Corra contra a atração do poço e passe entre os disparos das luas.
