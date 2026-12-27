@@ -6,3 +6,6 @@
 .DS_Store
 Thumbs.db
 export_credentials.cfg
+
+!jogo/Lume.pck
+/jogo/motor/Lume.zip

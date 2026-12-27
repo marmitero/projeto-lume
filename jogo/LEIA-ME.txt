@@ -1,0 +1,215 @@
+﻿LUME DAS MARÉS   /   1.4   /   Windows x64   /   Português brasileiro
+
+PERSONAGENS
+
+Os perfis já criados ganham a nova arte assim que você entra no jogo.
+As cores, os estilos de cabelo e os tipos de corpo continuam associados
+a cada perfil. Os detalhes da roupa e os brincos fazem parte da ilustração.
+A placa de metal e as manoplas aparecem com a armadura equipada.
+
+No criador, use Q e R ou LB e RB para conferir o personagem de frente,
+de perfil e de costas. O botão Sorte e a tecla X sorteiam uma combinação.
+Os controles, as origens e o inventário inicial continuam os mesmos.
+
+ÁGUA E RECIFES
+
+As margens e o fundo agora variam com o contorno da terra. As áreas
+claras indicam água rasa na ilustração. Para atravessar qualquer trecho
+de água, use uma ponte ou equipe um barco como nas versões anteriores.
+Os corais, as algas e os cardumes são decorativos. Você pode pescar em
+qualquer ponto de água ao alcance da vara. Quando a boia mergulhar
+e surgir FISGUE, aperte E ou A de novo.
+
+Para ver os efeitos perto do início, vá até a enseada a oeste do farol.
+Coloque uma tocha na margem norte e observe o reflexo na água.
+
+COMO COMEÇAR
+
+1. Extraia o ZIP inteiro para uma pasta. Mantenha a pasta motor ao lado de Lume.pck.
+   O primeiro uso de jogar.bat extrai Lume.exe automaticamente, sem internet.
+2. Conecte o controle ou os dois controles. Execute jogar.bat.
+3. Selecione Jogar e escolha o modo solo ou dupla. Use o mouse, as setas
+   ou o direcional. Enter ou A confirma. Esc ou B volta uma etapa.
+4. Escolha um mundo ou Novo mundo no fim da lista. Escolha nome, dificuldade
+   e semente. A semente é gerada automaticamente e pode ser editada.
+5. Selecione um personagem ou crie outro. Mude os detalhes pelas setas.
+   Q e R ou LB e RB giram a prévia. X sorteia a aparência. Escolha uma das
+   11 origens. Use o teclado para editar nomes ou mantenha os sugeridos.
+   Na dupla, confirme primeiro o personagem de J1, depois o de J2.
+   Cada jogador precisa de seu próprio personagem.
+
+No modo misto, J1 usa o teclado e o mouse, J2 usa o primeiro controle.
+Com dois controles, J1 usa o primeiro reconhecido e J2, o segundo.
+Se o Windows reconhecer um único controle duas vezes, feche aplicativos
+que criam controles virtuais ou convertem os botões em teclas. Reconecte.
+O menu inicial e a pausa são compartilhados. Cada aventureiro tem sua
+câmera, mochila, mira, mapa e atalhos. A partida continua nos menus pessoais
+em dupla. Em solo, os inimigos param enquanto o menu pessoal está aberto.
+
+COMANDOS                       TECLADO E MOUSE           CONTROLE
+Mover                          W A S D                   analógico esquerdo
+Mirar                          mouse na metade J1        analógico direito
+Usar item, minerar, atacar     botão esquerdo            X ou RT
+Interagir ou pescar            E ou botão direito        A
+Mudar item                     roda ou 1 a 0             LB ou RB
+Esquivar em movimento          espaço                    B
+Defender gastando mana         Shift                     LT
+Comer                          Q                         direcional cima
+Voltar ao farol                R                         direcional baixo
+Mochila e fabricação básica    Tab ou I                  Y
+Talentos                       C                         L3
+Trocar painel ou aba           Q e R                     LB e RB
+Mapa                           M                         View / Select
+Ajuda                          H                         R3
+Pausa, brilho, som e zoom      Esc                       Start
+Tocha na mão                   F                         selecione com LB/RB
+Zoom no mapa                   Q e R                     LB e RB
+Mover o mapa local/regional    setas                     direcional digital
+Marcar o próprio local         E                         A
+Tela cheia                     F11
+Navegar nas abas e listas      setas                      direcional digital
+Confirmar                      Enter ou E                A
+Fechar menu pessoal            Esc                       B
+
+O PRIMEIRO DIA
+
+1. Selecione uma posição vazia da barra. Um clique esquerdo, X ou RT em uma
+   árvore coleta madeira com a mão. Use a picareta se já tiver uma. Abra a
+   mochila e selecione Mãos livres para liberar um atalho sem perder o item.
+2. Abra a mochila. Selecione Fabricação à esquerda, com o mouse, R ou RB.
+   Quatro madeiras fazem a bancada. Use o item da barra no chão livre e
+   interaja com a bancada para abrir Construir. Use R ou RB para Energia.
+   Duas madeiras fazem a picareta básica, uma madeira rende quatro tochas.
+   Objetos de uso vão para a barra. Se ela estiver cheia, o atalho em uso é
+   substituído. O objeto anterior continua disponível na mochila.
+3. Selecione a tocha para andar com ela. Use-a num espaço livre para deixar
+   luz no caminho. A mão ou a picareta recuperam uma tocha colocada. A tecla
+   F seleciona uma tocha da mochila. Use a mão vazia em cogumelos e arbustos
+   ou interaja com eles. Q ou direcional para cima consome uma comida.
+4. Os veios ao norte do farol têm cobre. Segure o botão de ataque com a
+   picareta. Na bancada, faça uma fornalha com seis pedras e uma bigorna
+   com quatro pedras e três madeiras. Coloque cada uma no chão e interaja.
+   Na fornalha, funda dois minérios para obter uma barra. Na bigorna, use
+   duas barras e uma madeira para aprimorar uma ferramenta ou arma. Faça
+   o caldeirão na bancada para cozinhar. Fique a até três casas da estação.
+   Os materiais em baús a menos de oito casas também contam nas receitas.
+5. O indicador Eco dá o rumo aproximado. L significa leste, O significa oeste.
+   A primeira arena fica a cerca de 65 casas do farol. Na bigorna, use a
+   Forja para fabricar uma bússola com duas barras de cobre e cinco moedas.
+   Ela mostra a distância e a direção exatas. Um chefe já encontrado também
+   recebe marcação. Procure tesouros, abrigos em ruínas e pergaminhos.
+6. Ao reunir nove selos, volte ao farol inicial e interaja para ver o final.
+   É possível continuar a explorar, cultivar e construir depois da campanha.
+
+PAINÉIS
+
+A barra inferior tem dez atalhos para itens da mochila. O conteúdo não
+é duplicado. Com a mochila aberta, selecione o ícone de mão para liberar
+o atalho atual. Selecione itens de uso para levá-los à barra. Ao passar da
+terceira linha, a grade rola. Use as setas ou os botões ao lado da grade.
+A seção de equipamentos à direita permite equipar e guardar oito tipos de
+itens. O traço verde indica um item ativo. Os espaços apagados estão vazios.
+Use Q e R ou LB e RB para navegar entre os três painéis. Em cada painel,
+selecione com as setas e confirme com E ou A. Também é possível clicar.
+O relógio do jogo para nos menus pessoais em solo. Em dupla ele continua.
+
+No alto, as barras mostram vida, mana, comida e progresso da habilidade
+usada mais recentemente. Os efeitos temporários aparecem logo abaixo.
+O minimapa acompanha a região descoberta. À esquerda dele ficam os selos,
+a pista do guardião e o pedido local. Entregue os itens no pergaminho.
+Em Talentos, cada ponto investido soma três níveis efetivos à habilidade.
+
+ORIGENS
+
+A origem define somente o começo. Ganhe níveis praticando e confirme um
+talento por cinco níveis na aba Talentos. As armas e ferramentas têm uma
+entrada própria na mochila. Escolha a entrada para devolvê-la à barra.
+
+Batedor       Lanterna e três rações
+Mineira       Picareta de cobre e três rações
+Corsário      Espada de cobre e três rações
+Chef          Caldeirão e oito cogumelos
+Agricultora   Enxada e regador cheio
+Pescador      Vara e três rações
+Arqueira      Arco e três rações
+Mística       Cajado e três rações
+Domador       Cetro e grimório de invocação
+Demolidor     Dez bombas e dez granadas
+Nômade        Mãos vazias, sem bônus de habilidade
+
+CARTOGRAFIA E LUZ
+
+A dupla compartilha o terreno descoberto. Cada pessoa abre seu mapa, muda
+a escala e põe sua própria marca. As duas escalas mais distantes resumem
+as células exploradas. O mapa mundial cabe inteiro na janela. Para navegar
+nas escalas menores, use as setas ou o direcional. Feche para recentralizar.
+
+O alcance de descoberta é de três casas sem equipamento, seis com a lanterna
+passiva ou nove com uma tocha empunhada. Rochas e paredes interrompem a visão.
+Uma tocha colocada ilumina até oito casas. Locais visitados ficam registrados
+no mapa mesmo quando voltam ao escuro. A luz do farol ajuda no início.
+
+O centro vai até cerca de 145 casas. Há dois territórios internos e uma
+fronteira ondulada entre 451 e 519 casas. Os três primeiros selos abrem esse
+limite. Além dele há três grandes setores, uma faixa cristalina, a caldeira
+e a última região ao norte. As arenas ficam aproximadamente a 65, 210,
+325, 565, 605, 645, 1.250, 1.490 e 1.750 casas do farol. As posições mudam
+com a semente. Cada portal se conecta ao ser encontrado ou quando o guardião
+local é derrotado. Interaja no farol ou em um portal para viajar.
+
+SOBREVIVÊNCIA
+
+• Escudo e armadura precisam ser fabricados ou encontrados. Defenda-se com
+  Shift ou LT. O escudo consome mana ao bloquear. Esquive em movimento.
+• Fuja dos círculos antes de a borda clara fechar. As faixas com setas
+  indicam investidas. Em Pausa é possível reduzir o tremor e o brilho extra
+  sem ocultar os avisos de perigo.
+• Comida restaura vida e saciedade. Salada e ensopado melhoram o dano.
+  A cama restaura vida e define o retorno. Nos modos Normal e Tempestade,
+  alguns itens ficam numa lápide após a morte. Tranquilo preserva a mochila.
+  No Criativo você não sofre dano e as receitas dispensam os materiais.
+• Quebre objetos construídos com a picareta. Deposite e retire itens no baú
+  com esquerda/direita e confirmação. Os materiais em pilhas são transferidos
+  uma unidade por vez. Os dois jogadores podem usar o mesmo baú.
+• Use a enxada no solo livre e aplique sementes. Regue com o regador cheio
+  ou instale um aspersor. O regador enche na água. Colha após 28 segundos.
+• Com uma vara, mire na água e interaja. Quando aparecer FISGUE, interaja de
+  novo. Há um peixe por região. Cozinhe peixe e cogumelo no caldeirão.
+• Prepare ração para o animal da praia. O barco, a montaria e o familiar
+  funcionam automaticamente na mochila. Pontes também permitem cruzar água.
+• Ligue o gerador à broca ou ao aspersor com cabos ortogonais. A rede alcança
+  onze passos. A broca entrega minério num baú a até quatro casas a cada
+  doze segundos. O aspersor rega hortas a menos de três casas.
+• Nas ruínas com quatro runas, comece pelo norte e siga em sentido horário.
+  Três fragmentos e uma barra de ouro permitem forjar a espada auroral.
+
+PARTIDAS
+
+Extraia cada atualização em uma pasta própria. A versão 1.4 usa a mesma pasta de salvamentos das versões 1.2 e 1.3
+%APPDATA%\Godot\app_userdata\Lume das Marés
+
+Ao iniciar sem um catálogo 1.2, o jogo procura expedicao11_1.sav até
+expedicao11_6.sav nesse diretório. Os mundos compatíveis viram Maré antiga
+e os personagens recebem nomes com a origem e o número do espaço. Uma
+partida solo antiga pode incluir um segundo personagem reservado. Os
+originais continuam na pasta e não recebem os novos progressos.
+
+O arquivo Lume12_catalog.bin registra os mundos, os personagens e os
+arquivos de mapa ativos. Cada mundo alterna entre três arquivos de dados.
+Ao trocar de mundo, você leva seu inventário, atributos, equipamentos,
+aparência e talentos. O mundo mantém a exploração, os chefes, os baús e as
+construções. Cada visitante tem posição, cama, marca e pedidos próprios
+nesse mundo. O Criativo também permite levar itens para outros mundos.
+Para uma campanha de sobrevivência independente, crie outro personagem.
+
+O jogo salva a cada 30 segundos de simulação e ao sair normalmente.
+Para trocar de mundo, pause e escolha Salvar e voltar ao menu. Para fazer
+uma cópia de segurança, feche o jogo e copie toda a pasta de salvamentos.
+
+CRÉDITOS
+
+Arte e conteúdo originais. Godot 4.8 estável, licença MIT. Consulte Godot.txt,
+Godot-Bibliotecas.txt e Fonte.txt. Tipografia DejaVu. Música instrumental
+original gerada com Sound. Efeitos sonoros sintetizados.
+Referência técnica de efeitos visuais
+https://github.com/BigTwoFly/PixelFx/blob/main/docs/AUTHORING.md
