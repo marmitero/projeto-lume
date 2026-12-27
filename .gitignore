@@ -1,8 +1,0 @@
-.godot/
-*.tmp
-*.log
-*.pck
-*.exe
-.DS_Store
-Thumbs.db
-export_credentials.cfg
